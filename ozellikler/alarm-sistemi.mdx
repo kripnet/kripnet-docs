@@ -1,7 +1,7 @@
 ---
 title: "KripNet Alarm Sistemi ile Anlık Sinyal Bildirimleri Alın"
 sidebarTitle: "Alarm Sistemi"
-description: "TradingView altyapısını kullanarak alım/satım sinyallerini, OB/FVG dokunuşlarını ve yapısal kırılmaları anında bildirin."
+description: "TradingView altyapısını kullanarak alım/satım sinyallerini, Order Block ve FVG dokunuşlarını ve yapısal kırılmaları anında bildirin."
 ---
 
 KripNet alarmları TradingView'in güçlü bildirim altyapısı üzerine inşa edilmiştir; bu sayede fiyat kritik bir noktaya geldiğinde siz grafik başında olmak zorunda kalmazsınız. Bir Buy sinyali oluştuğunda, fiyat bir Order Block bölgesine dokunduğunda ya da yapısal bir kırılma (BOS/CHoCH) gerçekleştiğinde tarayıcınıza, e-postanıza, telefonunuza ve hatta ticaret botunuza anında bildirim ulaşır. Alarm sistemini bir kez kurduğunuzda KripNet sizin adınıza piyasayı izlemeye devam eder.
@@ -11,22 +11,22 @@ KripNet alarmları TradingView'in güçlü bildirim altyapısı üzerine inşa e
 KripNet, farklı strateji ihtiyaçlarına yanıt verecek şekilde geniş bir alarm yelpazesi sunar:
 
 <CardGroup cols={2}>
-  <Card title="Alım / Satım Sinyali" icon="bell">
+  <Card title="Alım / Satım Sinyali" icon="bell" href="/ozellikler/al-sat-sinyalleri">
     Göstergenin ürettiği ana alım (Buy) ve satım (Sell) sinyallerinde tetiklenir. En temel ve sık kullanılan alarm türüdür.
   </Card>
-  <Card title="Stop-Loss Tetiklendi" icon="shield-x">
+  <Card title="Stop-Loss Tetiklendi" icon="shield-x" href="/ozellikler/atr-stop-loss">
     Fiyat belirlenen stop-loss seviyesine ulaştığında uyarı verir. Pozisyon kaybını hızla fark edip gerekli aksiyonu almanızı sağlar.
   </Card>
-  <Card title="Take-Profit Ulaşıldı" icon="circle-check">
+  <Card title="Take-Profit Ulaşıldı" icon="circle-check" href="/ozellikler/tp1-tp2-tp3">
     Fiyat hedef take-profit seviyesine eriştiğinde bildirim gönderir. Kâr alma fırsatını kaçırmamak için idealdir.
   </Card>
-  <Card title="Order Block Dokunuşu" icon="rectangle-history">
+  <Card title="Order Block Dokunuşu" icon="rectangle-history" href="/ozellikler/order-block">
     Fiyat aktif bir OB bölgesine girdiğinde tetiklenir. Manuel grafik takibine gerek kalmadan OB tabanlı stratejileri yürütmenizi sağlar.
   </Card>
-  <Card title="Fair Value Gap Dokunuşu" icon="gap">
+  <Card title="Fair Value Gap Dokunuşu" icon="gap" href="/ozellikler/fair-value-gap">
     Fiyat doldurulmamış bir FVG bölgesine girdiğinde uyarı verir. Confluent FVG+OB bölgelerinde bu alarmı mutlaka kullanın.
   </Card>
-  <Card title="BOS / CHoCH" icon="arrow-left-right">
+  <Card title="BOS / CHoCH" icon="arrow-left-right" href="/ozellikler/market-structure">
     Yapı kırılması (Break of Structure) veya karakter değişikliği (Change of Character) gerçekleştiğinde bildirim gönderir. Trend dönüşlerini erken yakalamak için kritik öneme sahiptir.
   </Card>
 </CardGroup>

@@ -1,7 +1,7 @@
 ---
-title: "ATR Stop Loss ile Dinamik Risk Yönetimi Yapın"
+title: "ATR Stop Loss ile Dinamik Risk Yönetimini Optimize Edin"
 sidebarTitle: "ATR Stop Loss"
-description: "KripNet'in ATR tabanlı dinamik stop loss sistemi ile her piyasa koşuluna uyum sağlayan akıllı risk yönetimi uygulayın."
+description: "KripNet'in ATR tabanlı dinamik stop loss sistemi ile her piyasa koşuluna uyum sağlayan akıllı ve otomatik risk yönetimi uygulayın."
 ---
 
 Sabit bir pip veya yüzde değeri kullanmak yerine, piyasanın o anki dalgalanma hızına göre otomatik olarak uyarlanan bir stop loss seviyesi belirlemek, hem erken durdurulma riskini hem de aşırı kayıp riskini aynı anda azaltır. KripNet, bu amaçla ATR (Average True Range — Ortalama Gerçek Aralık) göstergesini kullanarak grafik üzerinde dinamik stop loss çizgilerini gerçek zamanlı olarak hesaplar ve görüntüler. Volatilitenin yüksek olduğu dönemlerde stop daha geniş tutulurken, sakin piyasalarda daha dar bir koruma bölgesi oluşturulur.
@@ -54,17 +54,17 @@ Bu örnekte BTC fiyatı $48.800'ın altına düştüğünde stop devreye girer v
 KripNet gösterge panelinden ATR Stop Loss için aşağıdaki üç parametreyi özelleştirebilirsiniz:
 
 <CardGroup cols={3}>
-  <Card title="ATR Periyodu" icon="calendar">
+  <Card title="ATR Periyodu" icon="calendar" href="/ozellikler/atr-stop-loss">
     **Varsayılan: 14**
 
     Son kaç mumun aralığının ortalamasının alınacağını belirler. Kısa periyotlar (7–10) güncel volatiliteye daha hızlı tepki verirken, uzun periyotlar (20–30) daha yumuşak ve stabil bir değer üretir.
   </Card>
-  <Card title="Çarpan" icon="xmark">
+  <Card title="Çarpan" icon="xmark" href="/ozellikler/atr-stop-loss">
     **Varsayılan: 1,5–2,0**
 
     ATR değerinin kaç katının stop mesafesi olarak kullanılacağını belirler. Düşük çarpan daha dar, yüksek çarpan daha geniş bir stop bölgesi oluşturur. Yüksek volatiliteli varlıklar için 2,0–3,0 arası önerilir.
   </Card>
-  <Card title="Stop Tipi" icon="sliders">
+  <Card title="Stop Tipi" icon="sliders" href="/ozellikler/atr-stop-loss">
     **Seçenekler: Sabit / Trailing**
 
     Sabit modda stop seviyesi giriş anında belirlenir ve değişmez. Trailing (izleyen) modda fiyat lehinize hareket ettikçe stop da otomatik olarak güncellenir.
