@@ -1,0 +1,110 @@
+---
+title: "ATR Stop Loss ile Dinamik Risk Yönetimi Yapın"
+sidebarTitle: "ATR Stop Loss"
+description: "KripNet'in ATR tabanlı dinamik stop loss sistemi ile her piyasa koşuluna uyum sağlayan akıllı risk yönetimi uygulayın."
+---
+
+Sabit bir pip veya yüzde değeri kullanmak yerine, piyasanın o anki dalgalanma hızına göre otomatik olarak uyarlanan bir stop loss seviyesi belirlemek, hem erken durdurulma riskini hem de aşırı kayıp riskini aynı anda azaltır. KripNet, bu amaçla ATR (Average True Range — Ortalama Gerçek Aralık) göstergesini kullanarak grafik üzerinde dinamik stop loss çizgilerini gerçek zamanlı olarak hesaplar ve görüntüler. Volatilitenin yüksek olduğu dönemlerde stop daha geniş tutulurken, sakin piyasalarda daha dar bir koruma bölgesi oluşturulur.
+
+## ATR Nedir?
+
+ATR, belirli bir periyot boyunca her mumun "gerçek aralığının" (true range) ortalamasını hesaplar. Gerçek aralık şu üç değerin en büyüğü olarak tanımlanır:
+
+- Güncel mumun yüksek – güncel mumun düşük
+- Güncel mumun yüksek – önceki mumun kapanışının mutlak farkı
+- Güncel mumun düşük – önceki mumun kapanışının mutlak farkı
+
+Bu hesaplama, fiyat boşluklarını (gap) da dikkate aldığından piyasanın gerçek volatilitesini çok daha doğru ölçer. ATR değeri ne kadar yüksekse piyasa o kadar hareketlidir; ne kadar düşükse o kadar sakindir.
+
+## KripNet ATR Stop Loss Hesaplaması
+
+KripNet, ATR tabanlı stop loss seviyesini şu formülle hesaplar:
+
+```
+Long (Alış) pozisyonlar için:
+  Stop Loss = Giriş Fiyatı − (ATR × Çarpan)
+
+Short (Satış) pozisyonlar için:
+  Stop Loss = Giriş Fiyatı + (ATR × Çarpan)
+```
+
+### Örnek Hesaplama: BTC/USDT Long Pozisyon
+
+| Parametre | Değer |
+|---|---|
+| Giriş Fiyatı | $50.000 |
+| ATR (14 periyot) | $800 |
+| Çarpan | 1,5 |
+| **Stop Loss** | **$50.000 − ($800 × 1,5) = $48.800** |
+| Risk ($/birim) | $1.200 |
+
+Bu örnekte BTC fiyatı $48.800'ın altına düştüğünde stop devreye girer ve pozisyon otomatik olarak kapatılır.
+
+### Short Pozisyon Örneği
+
+| Parametre | Değer |
+|---|---|
+| Giriş Fiyatı | $50.000 |
+| ATR (14 periyot) | $800 |
+| Çarpan | 1,5 |
+| **Stop Loss** | **$50.000 + ($800 × 1,5) = $51.200** |
+
+## Ayarlar ve Parametreler
+
+KripNet gösterge panelinden ATR Stop Loss için aşağıdaki üç parametreyi özelleştirebilirsiniz:
+
+<CardGroup cols={3}>
+  <Card title="ATR Periyodu" icon="calendar">
+    **Varsayılan: 14**
+
+    Son kaç mumun aralığının ortalamasının alınacağını belirler. Kısa periyotlar (7–10) güncel volatiliteye daha hızlı tepki verirken, uzun periyotlar (20–30) daha yumuşak ve stabil bir değer üretir.
+  </Card>
+  <Card title="Çarpan" icon="xmark">
+    **Varsayılan: 1,5–2,0**
+
+    ATR değerinin kaç katının stop mesafesi olarak kullanılacağını belirler. Düşük çarpan daha dar, yüksek çarpan daha geniş bir stop bölgesi oluşturur. Yüksek volatiliteli varlıklar için 2,0–3,0 arası önerilir.
+  </Card>
+  <Card title="Stop Tipi" icon="sliders">
+    **Seçenekler: Sabit / Trailing**
+
+    Sabit modda stop seviyesi giriş anında belirlenir ve değişmez. Trailing (izleyen) modda fiyat lehinize hareket ettikçe stop da otomatik olarak güncellenir.
+  </Card>
+</CardGroup>
+
+## Stop Loss Seviyesi Grafik Üzerinde Nasıl Gösterilir?
+
+<Steps>
+  <Step title="Renkli Çizgi">
+    KripNet, aktif ATR Stop Loss seviyesini grafik üzerinde **kırmızı** (long için) veya **yeşil** (short için) yatay bir çizgi ile işaretler. Bu çizgi, fiyatın altına ya da üstüne geçmemesi gereken kritik eşiği gösterir.
+  </Step>
+  <Step title="Gölgeli Risk Bölgesi">
+    Giriş fiyatı ile stop loss seviyesi arasındaki alan, şeffaf bir renkle gölgelendirilir. Bu görsel, ne kadar sermayenin risk altında olduğunu anlık olarak görmenizi sağlar.
+  </Step>
+  <Step title="Etiket ve Fiyat Değeri">
+    Çizginin yanında ATR stop loss fiyatı ve güncel risk miktarı (USDT cinsinden) otomatik olarak etiketlenir. Fareyle üzerine geldiğinizde hesaplama detaylarını görebilirsiniz.
+  </Step>
+</Steps>
+
+## Volatiliteye Göre Çarpan Rehberi
+
+<Accordion title="Düşük Volatilite Piyasası (ATR < Ortalama)">
+  Piyasa sakin ve dar bir aralıkta hareket ediyorsa **1,0–1,5** arasında bir çarpan tercih edin. Bu sayede stop seviyesi giriş noktanıza çok yakın olmadan yeterli bir koruma sağlar. Stablecoin çiftleri veya konsolidasyon dönemlerinde bu aralık uygundur.
+</Accordion>
+
+<Accordion title="Orta Volatilite Piyasası (ATR ≈ Ortalama)">
+  Normal piyasa koşullarında **1,5–2,0** arasındaki çarpan en dengeli sonuçları verir. Bu, KripNet'in varsayılan değer aralığıdır ve çoğu kripto çifti ile uyumludur.
+</Accordion>
+
+<Accordion title="Yüksek Volatilite Piyasası (ATR > Ortalama)">
+  Piyasanın aşırı hareketlendiği dönemlerde (büyük haberler, likidite avı, ani pump/dump) **2,0–3,0** arasında bir çarpan kullanın. Aksi takdirde normal fiyat salınımları bile stop'u tetikleyebilir ve sizi pozisyondan erken çıkarabilir.
+</Accordion>
+
+---
+
+<Tip>
+  Çarpan değerini belirlerken bulunduğunuz varlığın son 30 günlük ortalama ATR değerine bakın. Güncel ATR bu ortalamanın iki katından fazlaysa, çarpanı bir adım artırarak daha geniş bir stop aralığı tanımlayın. Yüksek volatiliteli piyasalarda dar stop kullanmak sizi sürekli erken durdurulmalara maruz bırakır.
+</Tip>
+
+<Note>
+  ATR Stop Loss, teknik bir stop seviyesi belirler; ancak bu seviye aynı zamanda risk yönetimi hesaplamalarınızın temelini oluşturur. Pozisyon büyüklüğünüzü hesaplarken stop mesafesini (giriş fiyatı − stop fiyatı) ve toplam portföyünüzün maksimum risk yüzdesini (%1–2) baz alarak lot büyüklüğünüzü belirleyin.
+</Note>

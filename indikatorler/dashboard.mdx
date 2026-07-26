@@ -1,0 +1,128 @@
+---
+title: "KripNet Dashboard: Tüm Verileri Tek Ekranda Görün"
+sidebarTitle: "Dashboard"
+description: "KripNet Dashboard, tüm indikatör verilerini, aktif alarmları, trend özetini ve çoklu sembol izleme özelliklerini tek bir kontrol panelinde bir araya getirir."
+---
+
+Birden fazla indikatörü aynı anda takip etmek, ekranlar arasında gidip gelmek ve anlık gelişmeleri kaçırmamak zorunda kalmak hem yorucudur hem de değerli zaman kaybına yol açar. KripNet Dashboard, tüm bu dağınıklığı ortadan kaldırmak için tasarlanmış birleşik bir kontrol merkezidir. Scalpking Pro sinyallerinden Smart Money yapılarına, Trend Engine verilerinden Risk Yönetimi metriklerine kadar her şeyi tek bir ekran üzerinde özet olarak sunar. Piyasanın nabzını kaybetmeden hızlı kararlar vermenize olanak tanıyan bu panel, yoğun seanslarda bilgi kirliliğini en aza indirirken kritik verileri her zaman görünür kılar.
+
+## Panel Bileşenleri
+
+<CardGroup cols={2}>
+  <Card title="Sinyal Özeti" icon="list-check" href="#sinyal-ozeti">
+    Scalpking Pro'dan gelen son alış ve satış sinyallerini zaman damgası ve güç skoru ile birlikte listeler. Hangi paritelerin aktif sinyal verdiğini tek bakışta görürsünüz.
+  </Card>
+  <Card title="Aktif Alarmlar" icon="bell" href="#aktif-alarmlar">
+    Şu anda izlenen tüm alarm koşullarını ve son tetiklenme zamanlarını görüntüler. Süresi dolan veya pasifleşen alarmları buradan yönetebilirsiniz.
+  </Card>
+  <Card title="Trend Genel Görünümü" icon="chart-bar" href="#trend-gorunum">
+    İzleme listenizdeki sembollerin Trend Engine verilerini zaman dilimi uyumuyla birlikte sunar. Hangi sembollerin güçlü trend içinde olduğunu renk kodlarıyla görürsünüz.
+  </Card>
+  <Card title="Volatilite Metrikleri" icon="wave-square" href="#volatilite">
+    ATR değerleri, günlük değişim yüzdeleri ve hacim anomalilerini izler. Olağandışı volatilite artışları otomatik olarak vurgulanır.
+  </Card>
+  <Card title="Çoklu Sembol İzleme" icon="eye" href="#coklu-sembol">
+    Tek seferde 20'ye kadar sembolü eş zamanlı olarak izleyin. Her sembol için durum rengi, son sinyal ve trend yönü özet olarak görüntülenir.
+  </Card>
+  <Card title="Risk Durumu" icon="shield-check" href="#risk-durumu">
+    Açık pozisyonların toplam risk miktarını, kullanılan hesap yüzdesini ve kümülatif risk/ödül durumunu özet olarak gösterir.
+  </Card>
+</CardGroup>
+
+## Dashboard'u Yapılandırma
+
+<Steps>
+  <Step title="Dashboard'u Grafiğe Ekleyin">
+    TradingView'de herhangi bir grafiği açın ve "İndikatörler" bölümünden **KripNet Dashboard**'u ekleyin. Diğer KripNet indikatörlerini de aynı grafiğe eklemiş olmanız, Dashboard'un otomatik olarak bu verilerden beslenmesini sağlar.
+  </Step>
+  <Step title="İzlenecek Sembolleri Belirleyin">
+    Ayarlar panelinden izlemek istediğiniz sembolleri girin. Virgülle ayrılmış biçimde (ör. BTCUSDT, ETHUSDT, SOLUSDT) en fazla 20 sembol ekleyebilirsiniz.
+  </Step>
+  <Step title="Widget Düzenini Özelleştirin">
+    Hangi bileşenlerin görüntüleneceğini seçin. Kullanmadığınız widget'ları kapatarak panel alanını daha kritik veriler için serbest bırakabilirsiniz.
+  </Step>
+  <Step title="Renk Temasını Ayarlayın">
+    Açık tema, koyu tema veya yüksek kontrast seçeneklerinden birini seçin. Uzun seans süreleri için göz yorgunluğunu azaltan koyu tema önerilir.
+  </Step>
+  <Step title="Yenileme Aralığını Belirleyin">
+    Panelin veri yenileme sıklığını ayarlayın. Scalping yapıyorsanız 5 saniye, swing trading için 1 dakika yenileme aralığı uygundur.
+  </Step>
+</Steps>
+
+## Özelleştirme Seçenekleri
+
+<Tabs>
+  <Tab title="Widget Düzeni">
+    Dashboard üzerindeki her bileşenin görünürlüğünü bağımsız olarak kontrol edebilirsiniz.
+
+    | Widget | Açıklama | Varsayılan |
+    |---|---|---|
+    | Sinyal Özeti | Son sinyallerin listesi | Açık |
+    | Aktif Alarmlar | Alarm durumu tablosu | Açık |
+    | Trend Genel Görünümü | MTF trend tablosu | Açık |
+    | Volatilite Metrikleri | ATR ve hacim verileri | Açık |
+    | Çoklu Sembol İzleme | Sembol durum listesi | Açık |
+    | Risk Durumu | Toplam risk özeti | Kapalı (varsayılan) |
+
+    Ayarlar panelinden her widget'ın yanındaki onay kutusunu işaretleyerek ya da kaldırarak görünümü anında değiştirebilirsiniz.
+  </Tab>
+  <Tab title="Görünür Metrikler">
+    Her widget içinde hangi metriğin gösterildiğini de özelleştirebilirsiniz.
+
+    **Sinyal Özeti için:**
+    - Sinyal gücü skoru (göster / gizle)
+    - Zaman damgası (göster / gizle)
+    - TP/SL seviyeleri (göster / gizle)
+
+    **Trend Genel Görünümü için:**
+    - Görüntülenecek zaman dilimlerini seçin
+    - Trend güç çubuğunu göster / gizle
+    - Nötr sembolleri filtrele (yalnızca aktif trend olanları göster)
+
+    **Volatilite Metrikleri için:**
+    - ATR mutlak değeri veya yüzde olarak göster
+    - Hacim anomali eşiği belirle (varsayılan: 30 günlük ortalama × 2)
+  </Tab>
+  <Tab title="Renk Teması">
+    Dashboard üç renk temasını destekler:
+
+    **Koyu Tema (Önerilen)**
+    Uzun trading seansları için göz yorgunluğunu minimuma indiren karanlık arka plan. TradingView'in varsayılan koyu temasıyla da uyumludur.
+
+    **Açık Tema**
+    Aydınlık ortamlarda veya gün ışığında çalışırken daha iyi görünürlük sağlar.
+
+    **Yüksek Kontrast**
+    Renk körü kullanıcılar veya düşük parlaklıkta çalışanlar için optimize edilmiştir. Sinyal renkleri standart yeşil/kırmızı yerine mavi/turuncu olarak görüntülenir.
+  </Tab>
+</Tabs>
+
+## Önemli Notlar
+
+<Info>
+  **Dashboard yalnızca görüntüleme amacıyla çalışır.** Panel üzerinden herhangi bir işlem açılamaz, alarm oluşturulamaz veya indikatör ayarları değiştirilemez. Dashboard, mevcut verileri ve durumları bir arada sunan pasif bir bilgi merkezi olarak işlev görür. İşlem açmak ve alarm kurmak için her indikatörü kendi ayarlar panelinden yönetmeye devam edin.
+</Info>
+
+<Tip>
+  **Dashboard'u ikinci bir monitöre taşıyın.** KripNet Dashboard'dan en yüksek verimi almanın en kolay yolu, onu ana grafiklerinizin bulunduğu monitörden ayrı, ikinci bir ekrana yerleştirmektir. Böylece grafiklerinizi analiz ederken Dashboard her zaman görüş alanınızda kalır; kritik sinyal veya alarm geldiğinde anında fark edersiniz. İkinci monitörünüz yoksa TradingView'in çoklu sekme özelliğini kullanarak Dashboard'u ayrı bir sekmede açık tutabilirsiniz.
+</Tip>
+
+## Entegre Çalışma Yapısı
+
+KripNet Dashboard, diğer indikatörlerle entegre olarak çalışır. Aşağıdaki bileşenlerden veri toplar:
+
+<Accordion title="Scalpking Pro Entegrasyonu">
+  Dashboard, Scalpking Pro'nun ürettiği sinyalleri gerçek zamanlı olarak "Sinyal Özeti" widget'ına aktarır. Sinyal güç skoru, yön (al/sat) ve oluşma zamanı görüntülenir. Birden fazla semboldeki Scalpking Pro sinyallerini aynı anda izleyebilirsiniz.
+</Accordion>
+
+<Accordion title="Smart Money Entegrasyonu">
+  Smart Money indikatöründen gelen Order Block, FVG ve BOS/CHoCH verilerini ilgili sembollerin yanında durum ikonu olarak görüntüler. Fiyat bir Order Block bölgesine yaklaştığında renk otomatik olarak vurgulanır.
+</Accordion>
+
+<Accordion title="Trend Engine Entegrasyonu">
+  Trend Engine'in MTF verileri "Trend Genel Görünümü" widget'ında her sembol için özet tablo halinde sunulur. Trend güç skoru 70'in üzerindeki semboller otomatik olarak listenin üstüne taşınır.
+</Accordion>
+
+<Accordion title="Risk Yönetimi Entegrasyonu">
+  Risk Yönetimi indikatöründen gelen açık pozisyon bilgileri "Risk Durumu" widget'ında toplam risk yüzdesi ve kullanılan marjin olarak görüntülenir. Toplam risk hesap riskinin %5'ini aşarsa widget kırmızıya döner ve sizi uyarır.
+</Accordion>

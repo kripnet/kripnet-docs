@@ -1,0 +1,131 @@
+---
+title: "KripNet Sürüm Notları ve Değişiklik Geçmişi"
+sidebarTitle: "Değişiklik Geçmişi"
+description: "KripNet indikatörlerinin tüm sürüm notları, yeni özellikler, iyileştirmeler ve önemli değişiklikler kronolojik sırayla listelenmektedir."
+---
+
+KripNet, kullanıcı geri bildirimleri ve piyasa koşullarındaki gelişmeler doğrultusunda düzenli olarak güncellenmektedir. Bu sayfa, tüm sürüm notlarını en yeniden en eskiye doğru listeler. Önemli değişiklikler ve mevcut kurulumunuzu etkileyebilecek güncellemeler ayrıca vurgulanmıştır. Güncellemeler TradingView üzerinden **otomatik** olarak iletilir; herhangi bir işlem yapmanıza gerek yoktur.
+
+---
+
+## v3.2.0 — Aralık 2024
+
+<Note>
+  Bu sürüm, webhook JSON yapısında küçük bir değişiklik içermektedir. Mevcut webhook entegrasyonlarınızı güncellemek için aşağıdaki notları dikkatlice inceleyin.
+</Note>
+
+**Yeni Özellikler**
+- 🆕 **Dashboard Widget:** Grafik üzerinde açık/kapalı konumlandırılabilen özet paneli eklendi. Panel; mevcut trend yönü, aktif Order Block sayısı ve son sinyal özetini tek bakışta gösterir.
+- 🆕 **FVG Tespiti İyileştirildi:** Adil Değer Boşluğu (FVG) algoritması yeniden yazıldı. Düşük hacimli mumlarda oluşan sahte FVG'ler artık filtreleniyor; tespit hassasiyeti yaklaşık %18 artırıldı.
+- 🆕 **FVG Dolum Takibi:** Tespit edilen FVG bölgelerinin kısmen veya tamamen dolup dolmadığı artık görsel olarak işaretleniyor.
+
+**İyileştirmeler**
+- Çoklu zaman dilimi panelinin yükleme süresi %30 azaltıldı.
+- Ayarlar menüsü yeniden düzenlendi; ilgili seçenekler sekmelere ayrıldı.
+- Mobil görünümde etiket çakışmaları giderildi.
+
+**Hata Düzeltmeleri**
+- Bazı borsalarda Order Block etiketlerinin yanlış konumlandığı sorun düzeltildi.
+- 1 dakikalık grafikte sinyal gecikmesine neden olan hesaplama hatası giderildi.
+- Karanlık tema kullanımında bazı renklerin görünmediği sorun düzeltildi.
+
+---
+
+## v3.1.0 — Kasım 2024
+
+<Note>
+  **Önemli Değişiklik:** Webhook JSON formatı bu sürümde güncellenmiştir. Eski format v3.2.0 sonrasında desteklenmeyecektir. Entegrasyonunuzu güncellemek için [Webhook Entegrasyonu](/ozellikler/webhook) sayfasını inceleyin.
+</Note>
+
+**Yeni Özellikler**
+- 🆕 **RSI Divergence Otomatik Tespiti:** Hem Bullish hem de Bearish RSI uyumsuzlukları artık grafik üzerinde otomatik olarak işaretleniyor. Hidden Divergence (Gizli Uyumsuzluk) desteği de eklendi.
+- 🆕 **Webhook JSON Format Güncellemesi:** Sinyal mesajlarına `signal_type`, `timeframe` ve `confidence_score` alanları eklendi. Yeni format bot servisleriyle daha zengin entegrasyon imkânı sunar.
+- 🆕 **Divergence Alarm Şablonu:** RSI Divergence sinyalleri için hazır alarm metni şablonu eklendi.
+
+**İyileştirmeler**
+- BOS ve CHoCH etiketlerinin görsel boyutu küçültüldü; grafiğin daha temiz görünmesi sağlandı.
+- Pine Script optimize edildi; gösterge artık daha az CPU kaynağı tüketiyor.
+- Ayarlar panelinde Türkçe açıklamalar güncellendi.
+
+**Hata Düzeltmeleri**
+- Belirli borsalarda CHoCH sinyalinin bir mum geç oluştuğu sorun giderildi.
+- Ayarlar sıfırlandığında renk tercihlerinin kaybolduğu hata düzeltildi.
+
+---
+
+## v3.0.0 — Ekim 2024
+
+<Note>
+  **Ana Sürüm:** Bu güncelleme KripNet'in önemli bir mimarî yenilenmesidir. Önceki sürümlere ait kayıtlı şablon ayarları otomatik olarak taşınamamaktadır; ayarlarınızı manuel olarak yeniden yapılandırmanız gerekebilir.
+</Note>
+
+**Yeni Özellikler**
+- 🆕 **Smart Money Göstergesi:** SMC metodolojisine dayanan, Order Block, FVG ve Likidite Bölgelerini tek panelde birleştiren yeni başlıca indikatör yayınlandı.
+- 🆕 **Yeni Arayüz Teması:** Kullanıcı arayüzü tamamen yenilendi. Açık ve koyu tema desteğiyle birlikte iki yeni renk paleti eklendi.
+- 🆕 **Çoklu Zaman Dilimi Paneli:** Tek grafikte 3 farklı zaman diliminin (örn. 1S + 4S + 1G) durumunu eş zamanlı görüntüleyen panel eklendi.
+- 🆕 **Sesli Alarm Desteği:** Sinyal oluştuğunda tarayıcı üzerinden sesli bildirim verilebilmesi için destek eklendi.
+
+**İyileştirmeler**
+- Tüm indikatörlerin Pine Script kodu v5 standartlarına yükseltildi.
+- Backtest modülü %40 daha hızlı sonuç üretiyor.
+- Giriş parametreleri için açıklayıcı tooltip metinleri eklendi.
+
+---
+
+## v2.5.0 — Eylül 2024
+
+**Yeni Özellikler**
+- 🆕 **Order Block Azaltma Takibi (OB Mitigation):** Fiyatın bir Order Block'a ulaşıp tepki vermesi durumunda OB otomatik olarak "azaltıldı" (mitigated) olarak işaretleniyor ve görsel rengi değişiyor.
+- 🆕 **Yeni Renk Temaları:** Kullanıcı talepleri doğrultusunda "Pastel", "Yüksek Kontrast" ve "Renk Körü Dostu" olmak üzere üç yeni renk teması eklendi.
+- 🆕 **OB Güç Filtresi:** Zayıf Order Block'ları filtrelemek için hacim bazlı güç skoru ayarı eklendi.
+
+**İyileştirmeler**
+- Order Block etiketi konumlandırma algoritması iyileştirildi.
+- Sinyal geçmişi tablosuna tarih/saat filtresi eklendi.
+
+**Hata Düzeltmeleri**
+- Yatay piyasada fazla sayıda sinyal üretilmesine neden olan hata düzeltildi.
+
+---
+
+## v2.4.0 — Ağustos 2024
+
+**Yeni Özellikler**
+- 🆕 **ATR Stop Loss İyileştirmesi:** Stop Loss hesaplama motoru yenilendi. ATR çarpanı artık zaman dilimine göre otomatik kalibre ediliyor; daha dar ve daha akıllı SL seviyeleri sunuluyor.
+- 🆕 **TP3 Seviyesi Eklendi:** Kâr al hedeflerine üçüncü bir seviye (TP3) eklendi. TP1, TP2 ve TP3 seviyeleri artık Risk/Ödül oranına göre otomatik hesaplanıyor.
+- 🆕 **SL Trailing (Kayan Zarar Durdur):** ATR tabanlı takipli stop loss özelliği kullanıma sunuldu.
+
+**İyileştirmeler**
+- TP seviyelerinin grafikteki görünürlüğü artırıldı.
+- Ayarlar panelinde "Risk Yönetimi" adlı yeni sekme oluşturuldu.
+
+---
+
+## v2.3.0 — Temmuz 2024
+
+**Yeni Özellikler**
+- 🆕 **BOS / CHoCH Tespiti İyileştirildi:** Yapı kırılması algoritması sıfırdan yeniden yazıldı. Düşük volatilite dönemlerindeki yanlış BOS sinyalleri önemli ölçüde azaltıldı.
+- 🆕 **Yapı Gücü Skoru:** Her BOS sinyaline 1–5 arası güç skoru atanıyor; böylece güçlü ve zayıf kırılmalar ayırt edilebiliyor.
+- 🆕 **CHoCH Öncesi Erken Uyarı:** Olası CHoCH oluşumu için bir mum önceden uyarı etiketi eklendi.
+
+**İyileştirmeler**
+- Piyasa yapısı etiketlerinin yazı boyutu ayarlanabilir hale getirildi.
+- BOS ve CHoCH için ayrı alarm koşulları tanımlanabilmesi sağlandı.
+
+---
+
+## v2.0.0 — Haziran 2024
+
+<Note>
+  **Ana Sürüm:** Scalpking Pro indikatörü bu sürümle tamamen yenilendi. Önceki sürümden geçiş yapan kullanıcıların tüm ayarlarını sıfırlaması ve yeni parametre rehberini incelemesi önerilmektedir.
+</Note>
+
+**Yeni Özellikler**
+- 🆕 **Scalpking Pro — Yeni Sinyal Algoritması:** Sinyal üretim motoru makine öğrenmesi ile optimize edilen yeni bir algoritmayla değiştirildi. Sahte sinyal oranı bir önceki sürüme kıyasla %25 düşürüldü.
+- 🆕 **Scalpking Pro Kontrol Paneli:** Sinyal istatistiklerini, günlük P&L tahminini ve aktif alarm sayısını tek ekranda gösteren özet paneli eklendi.
+- 🆕 **Özelleştirilebilir Sinyal Filtresi:** Kullanıcılar artık sinyal üretimi için gerekli minimum koşulları (hacim, volatilite, trend yönü) kendileri belirleyebilir.
+- 🆕 **Sinyal Geçmişi Dışa Aktarma:** Geçmiş sinyalleri CSV formatında dışa aktarma özelliği eklendi.
+
+**İyileştirmeler**
+- Tüm indikatörlerin görsel tasarımı Pine Script v5 standartlarına taşındı.
+- Onboarding rehberi güncellendi; ilk kurulum artık daha az adımda tamamlanabiliyor.

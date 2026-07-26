@@ -1,0 +1,176 @@
+---
+title: "Yeni Başlayanlar için KripNet Kullanım Rehberi"
+sidebarTitle: "Yeni Başlayanlar"
+description: "KripNet'i ilk kez kullananlar için adım adım rehber: arayüz, sinyal okuma, risk yönetimi ve sık yapılan hatalar."
+---
+
+KripNet, TradingView üzerinde çalışan ve kripto para piyasalarına özel geliştirilmiş profesyonel bir gösterge paketidir. Bu rehber, platforma yeni başlayan kullanıcıların arayüzü hızla kavramasına, sinyalleri doğru yorumlamasına ve ilk işlemlerini güvenli biçimde gerçekleştirmesine yardımcı olmak amacıyla hazırlanmıştır. Burada anlatılanları adım adım uygularsanız, gereksiz kayıplardan kaçınarak piyasayı daha sistematik bir gözle okumaya başlarsınız.
+
+<Warning>
+Gerçek para ile işlem yapmadan önce TradingView'ın **Paper Trading** (sanal işlem) özelliğini kullanın. En az iki hafta boyunca sanal ortamda pratik yaparak sinyalleri tanıyın ve kendi tepkilerinizi gözlemleyin. Gerçek sermayenizi ancak sistemi içselleştirdikten sonra riske atın.
+</Warning>
+
+## Ön Koşullar
+
+KripNet'ten en yüksek verimi alabilmek için aşağıdaki temel bilgi ve araçlara sahip olmanız önerilir:
+
+<CardGroup cols={2}>
+  <Card title="TradingView Hesabı" icon="chart-line">
+    Göstergelerin çalışması için aktif bir TradingView hesabına ihtiyacınız var. Ücretsiz plan yeterlidir; ancak Pro plan daha fazla gösterge penceresi sunar.
+  </Card>
+  <Card title="Kripto Borsası Hesabı" icon="bitcoin">
+    Gerçek işlem yapacaksanız Binance, Bybit veya benzeri bir borsada hesabınızın hazır ve doğrulanmış olması gerekir.
+  </Card>
+  <Card title="Temel Grafik Bilgisi" icon="chart-bar">
+    Mum grafikleri (candlestick) okuyabiliyor, destek/direnç kavramlarını biliyor olmalısınız. Bu konuda bilginiz eksikse önce TradingView'ın ücretsiz eğitim materyallerine göz atın.
+  </Card>
+  <Card title="Risk Sermayesi" icon="shield">
+    Asla kaybetmeyi göze alamayacağınız parayla işlem yapmayın. Risk sermayesi olarak ayırdığınız miktarı başlangıçta küçük tutun.
+  </Card>
+</CardGroup>
+
+---
+
+## Bölüm 1: Arayüzü Tanıyın
+
+KripNet paketi, TradingView grafiğinize birkaç farklı katman ekler. Her katmanın ne işe yaradığını bilmek, sinyalleri bağlamından koparmamanızı sağlar.
+
+<Tabs>
+  <Tab title="Trend Engine">
+    **Trend Engine**, grafiğin arka planını veya fiyat kanalını renklendirerek hâkim trendi görsel olarak ortaya koyar.
+
+    - **Yeşil arka plan / yeşil kanal:** Yükseliş trendi aktif. Yalnızca alım sinyallerini değerlendirin.
+    - **Kırmızı arka plan / kırmızı kanal:** Düşüş trendi aktif. Yalnızca satım sinyallerini değerlendirin.
+    - **Gri / nötr alan:** Piyasa yön arıyor. Yeni pozisyon açmaktan kaçının.
+
+    Trend Engine, tüm stratejilerde birincil filtre olarak kullanılır. Sinyalin trend yönüyle örtüşüp örtüşmediğini her zaman önce buradan kontrol edin.
+  </Tab>
+  <Tab title="Smart Money">
+    **Smart Money**, kurumsal işlem izlerini — Order Block (OB), Fair Value Gap (FVG) ve likidite bölgelerini — grafik üzerinde işaretler.
+
+    - **Order Block (OB):** Büyük oyuncuların alım veya satım yaptığı mum bölgesi. Fiyat bu bölgelere geri döndüğünde güçlü tepkiler oluşabilir.
+    - **Fair Value Gap (FVG):** Piyasanın hızlı hareket ettiği sırada doldurmadan geçtiği boşluklar. Fiyat bu boşlukları kapatmaya eğilimlidir.
+    - **Likidite Seviyeleri:** Stop emirlerinin yoğunlaştığı, ani fiyat hamlelerinin görülebileceği bölgeler.
+  </Tab>
+  <Tab title="Scalpking Pro">
+    **Scalpking Pro**, tüm bu verileri birleştirerek somut alım/satım sinyalleri üretir.
+
+    - **Yeşil ok (▲):** Alım sinyali. Fiyatın altında belirir.
+    - **Kırmızı ok (▼):** Satım sinyali. Fiyatın üstünde belirir.
+    - **ATR Tabanlı SL/TP Seviyeleri:** Sinyal oluştuğunda grafik üzerinde önerilen zarar durdur ve kâr al seviyeleri otomatik olarak çizilir.
+  </Tab>
+</Tabs>
+
+<Tip>
+Başlangıç için **1 saatlik (1H) veya 4 saatlik (4H)** zaman dilimlerini tercih edin. Bu zaman dilimleri gürültüyü filtreler, sinyallerin doğruluk oranı daha yüksektir ve panik kararlar verme olasılığınız azalır. 1 dakikalık grafiklere geçmek için önce bu zaman dilimlerini iyice öğrenin.
+</Tip>
+
+---
+
+## Bölüm 2: Sinyalleri Doğru Okuyun
+
+Bir ok görünmesi tek başına yeterli değildir. Kaliteli bir sinyal, birden fazla faktörün aynı anda hizalanmasıyla oluşur.
+
+### Alım Sinyali Kontrol Listesi
+
+Scalpking Pro bir yeşil ok ürettiğinde şu soruları yanıtlayın:
+
+1. **Trend Engine yeşil mi?** Yükseliş trendinde değilseniz alım sinyali geçerliliğini yitirir.
+2. **Sinyal bir Order Block veya FVG üzerinde mi oluştu?** Kurumsal bir destek bölgesinden gelen sinyal daha güvenilirdir.
+3. **Yakın bir direnç seviyesi var mı?** Hemen üstünde güçlü bir direnç varsa risk/ödül oranı bozulabilir.
+4. **Hacim artışı var mı?** Sinyal anında veya önceki mumda hacim ortalamanın üstündeyse güç artar.
+
+### Satım Sinyali Kontrol Listesi
+
+Scalpking Pro bir kırmızı ok ürettiğinde:
+
+1. Trend Engine kırmızı mı?
+2. Sinyal bir Order Block veya FVG altında mı oluştu?
+3. Altında güçlü bir destek var mı?
+4. Hacim onaylıyor mu?
+
+<Note>
+Sinyalin "kaliteli" sayılabilmesi için bu dört sorudan en az **üçünün** olumlu yanıtlanması önerilir. İki veya daha az olumlu yanıt varsa işlemi atlayın; bir sonraki fırsat her zaman gelecektir.
+</Note>
+
+---
+
+## Bölüm 3: Risk Yönetiminin Temelleri
+
+Başarılı bir trader olmak, sadece kazanan işlemler yapmak değil — kaybeden işlemlerdeki zararı kontrol altında tutmak demektir. Risk yönetimi bu nedenle stratejinin kendisinden daha önemlidir.
+
+### Temel Kural: %1–2 Risk Prensibi
+
+Her işlemde toplam sermayenizin **en fazla %1–2'sini** riske atın. Bu kural şu anlama gelir:
+
+> Eğer 1.000 USDT sermayeniz varsa, tek bir işlemde maksimum **10–20 USDT** kaybetmeyi göze alabilirsiniz.
+
+Pozisyon büyüklüğünüzü buna göre hesaplayın:
+
+```
+Pozisyon Büyüklüğü = (Sermaye × Risk Yüzdesi) ÷ (Giriş Fiyatı - Stop Loss Fiyatı)
+```
+
+**Örnek:**
+- Sermaye: 1.000 USDT
+- Risk: %1 → 10 USDT
+- Giriş: 42.200 USDT
+- Stop Loss: 41.400 USDT (fark: 800 USDT)
+- Pozisyon Büyüklüğü: 10 ÷ 800 = 0,0125 BTC
+
+### Stop Loss Kullanmak Zorunludur
+
+Stop loss koymadan işlem açmak, emniyet kemeri takmadan araba kullanmaya benzer. KripNet'in ATR tabanlı stop loss önerilerini kullanın; bu seviyeler piyasanın volatilitesine göre otomatik olarak hesaplanır.
+
+### Risk/Ödül Oranı
+
+Her işlemi açmadan önce risk/ödül oranını hesaplayın. Minimum **1:1.5** oranını hedefleyin; yani 10 USDT riske karşılık en az 15 USDT kazanma potansiyeli arayın.
+
+---
+
+## Bölüm 4: Yeni Başlayanların Sık Yaptığı Hatalar
+
+<Accordion title="Stop Loss Koymamak veya Stop Loss'u Taşımak">
+En yaygın ve en maliyetli hatalardan biridir. "Fiyat geri döner" düşüncesiyle stop loss kaldırıldığında küçük bir zarar büyük bir yıkıma dönüşebilir. Stop loss seviyenizi belirleyin ve dokunmayın. Eğer sürekli stop loss'a takılıyorsanız sorun stop loss'ta değil, giriş noktanızdadır.
+</Accordion>
+
+<Accordion title="Trende Karşı İşlem Açmak">
+Trend Engine kırmızıyken alım sinyallerini işleme koymak ya da tam tersi, başarı oranınızı önemli ölçüde düşürür. "Bu sefer farklı olacak" düşüncesi piyasada çok pahalıya mal olur. Trend filtresini asla atlamamayı alışkanlık haline getirin.
+</Accordion>
+
+<Accordion title="Aşırı İşlem (Overtrading)">
+Her mum kapanışında işlem açma isteği, duygusal kararların habercisidir. Kaliteli sinyal sayısı günde birkaçı geçmez. Sinyal beklerken "bir şeyler yapmalıyım" hissi ortaya çıktığında grafiği kapatıp mola verin.
+</Accordion>
+
+<Accordion title="Yanlış Zaman Dilimi Seçimi">
+1 dakikalık grafiklerde çok fazla gürültü vardır ve sinyallerin büyük bölümü anlamsız çıkar. 1H ve 4H zaman dilimleriyle başlayıp deneyim kazandıkça daha kısa zaman dilimlerine geçin. Acele etmeyin.
+</Accordion>
+
+<Accordion title="Kazanç Hedeflerine Uymamak">
+TP1'e ulaşıldığında "daha fazla kazanabilirim" düşüncesiyle pozisyonu kapatmamak sık görülen bir hatadır. KripNet'in önerdiği kâr alma seviyelerini plana dahil edin ve planınıza sadık kalın. Kazanç hedefi geldiğinde en azından pozisyonun bir bölümünü kapatın.
+</Accordion>
+
+<Accordion title="Haberlere Göre Anlık Karar Vermek">
+Bir haber çıktığında panikleyerek açık pozisyonu kapatmak veya ani bir hareket gördüğünüzde plansız işlem açmak sizi duygusal tuzağa düşürür. KripNet sinyalleri teknik analize dayalıdır; planınız dışına çıkmadan önce birkaç saniye düşünün.
+</Accordion>
+
+---
+
+## Sonraki Adımlar
+
+Arayüzü tanıdınız, sinyalleri okumayı öğrendiniz ve risk yönetiminin temellerini kavradınız. Şimdi gerçek senaryolarla pratik yapmanın zamanı:
+
+<CardGroup cols={2}>
+  <Card title="BTC Sinyal Örneği" icon="bitcoin" href="/egitimler/btc-ornegi">
+    4 saatlik BTC/USDT grafiğinde gerçekçi bir işlem senaryosunu adım adım inceleyin.
+  </Card>
+  <Card title="ETH Scalp Örneği" icon="chart-candlestick" href="/egitimler/eth-ornegi">
+    15 dakikalık ETH/USDT grafiğinde scalp işleminin nasıl yönetildiğini görün.
+  </Card>
+  <Card title="Scalping Stratejisi" icon="bolt" href="/egitimler/scalping">
+    Hızlı işlemler için optimize edilmiş scalping rehberini okuyun.
+  </Card>
+  <Card title="Day Trading Stratejisi" icon="sun" href="/egitimler/day-trading">
+    Günlük işlem rutini ve top-down analiz yaklaşımını keşfedin.
+  </Card>
+</CardGroup>

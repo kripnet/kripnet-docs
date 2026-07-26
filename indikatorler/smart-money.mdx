@@ -1,0 +1,91 @@
+---
+title: "Smart Money: Kurumsal Para Hareketlerini Analiz Edin"
+sidebarTitle: "Smart Money"
+description: "Smart Money, Order Block, FVG ve BOS kavramlarını kullanarak kurumsal yatırımcıların piyasadaki izlerini görünür kılan SMC tabanlı bir indikatördür."
+---
+
+Büyük kurumlar, bankalar ve hedge fonlar piyasaya girerken ve çıkarken grafikte kendilerine özgü izler bırakır. Smart Money indikatörü, Smart Money Concepts (SMC) metodolojisini temel alarak bu izleri otomatik olarak tespit eder ve görselleştirir. Order Block'lar, Fair Value Gap'ler, yapı kırılmaları ve likidite bölgeleri gibi kritik kavramlar tek bir indikatörde bir araya getirilerek piyasayı "kurumsal gözle" okumanızı sağlar. Böylece küçük yatırımcıların tuzağa düştüğü seviyelerde siz kurumların gerçek niyetini görebilir ve pozisyonlarınızı buna göre konumlayabilirsiniz.
+
+## Temel Kavramlar ve Özellikler
+
+<CardGroup cols={2}>
+  <Card title="Order Blocks (OB)" icon="cube" href="#order-blocks">
+    Kurumların büyük emir yığınlarını yerleştirdiği fiyat bölgelerini tespit eder. Bu bölgeler, güçlü destek ve direnç seviyeleri olarak işlev görür.
+  </Card>
+  <Card title="Fair Value Gaps (FVG)" icon="arrows-left-right" href="#fair-value-gaps">
+    Piyasanın hızlı hareketle geride bıraktığı doldurulmamış fiyat boşluklarını işaretler. Fiyat çoğunlukla bu boşlukları kapatmak üzere geri döner.
+  </Card>
+  <Card title="Break of Structure (BOS)" icon="circle-nodes" href="#bos">
+    Trendin devam ettiğini teyit eden yapı kırılmalarını otomatik olarak etiketler. Her BOS, momentum'un sürdüğünün teknik kanıtıdır.
+  </Card>
+  <Card title="Change of Character (CHoCH)" icon="rotate" href="#choch">
+    Trend dönüşünün ilk sinyali olan karakter değişimini işaretler. CHoCH görüldüğünde mevcut trendin tersine dönme olasılığı güçlenmiştir.
+  </Card>
+  <Card title="Likidite Seviyeleri" icon="droplet" href="#likidite">
+    Yüksek sayıda stop loss emrinin kümelendiği fiyat bölgelerini tespit eder. Kurumlar bu seviyeleri hedef alarak likidite toplar.
+  </Card>
+  <Card title="Premium & Discount Bölgeler" icon="tag" href="#premium-discount">
+    Fiyatın mevcut yapı içinde pahalı (premium) mı yoksa ucuz (discount) mu olduğunu gösterir; optimal giriş bölgelerini belirginleştirir.
+  </Card>
+</CardGroup>
+
+## Ayarlar Tablosu
+
+| Parametre | Varsayılan Değer | Açıklama |
+|---|---|---|
+| **OB Hassasiyeti** | Orta | Order Block tespitindeki hassasiyet seviyesi. Yüksek hassasiyet daha küçük blokları da gösterir. |
+| **FVG Minimum Boyutu** | %0.3 | Gösterilecek en küçük boşluk yüzdesini belirler; küçük değerlerin gürültü oluşturabileceğini unutmayın. |
+| **BOS / CHoCH Etiketi** | Açık | Yapı kırılmalarının grafikte etiket olarak görünüp görünmeyeceğini kontrol eder. |
+| **Likidite Seviyeleri** | Açık | Equal High/Low ve swing likidite bölgelerinin görünümünü açar/kapatır. |
+| **Renk Teması** | Varsayılan | OB, FVG ve likidite bölgeleri için renk paletini özelleştirebilirsiniz. |
+| **Maksimum OB Sayısı** | 5 | Grafikte aynı anda görüntülenecek en fazla Order Block adedini sınırlar. |
+
+## Kullanım Adımları
+
+<Steps>
+  <Step title="Üst Zaman Dilimini Analiz Edin">
+    Smart Money'i önce 4H veya Daily grafikte çalıştırarak büyük yapıyı belirleyin. Hangi yönde BOS oluştuğunu, büyük Order Block'ların nerede olduğunu not alın.
+  </Step>
+  <Step title="Alım/Satım Bölgelerini İşaretleyin">
+    Tespit edilen Order Block'lar ve FVG bölgelerini gelecekteki fiyat hareketleri için potansiyel giriş seviyeleri olarak kaydedin.
+  </Step>
+  <Step title="CHoCH / BOS Onayını Bekleyin">
+    Pozisyon açmadan önce CHoCH ya da BOS sinyalinin doğrulanmasını bekleyin. Bu onay gelmeden önce açılan pozisyonlar daha yüksek risk taşır.
+  </Step>
+  <Step title="Alt Zaman Diliminde Giriş Arayın">
+    4H analizi yaptıktan sonra 1H veya 15m zaman dilimine inin. Belirlediğiniz OB veya FVG bölgesine fiyat yaklaştığında alt zaman diliminde bir CHoCH veya BOS oluşumunu giriş tetikleyicisi olarak kullanın.
+  </Step>
+  <Step title="Risk Yönetimini Uygulayın">
+    Stop loss'unuzu ilgili Order Block'un dışına, TP'nizi ise bir sonraki likidite seviyesine ya da FVG'ye yerleştirin. Risk/ödül oranının en az 1:2 olduğundan emin olun.
+  </Step>
+</Steps>
+
+## En İyi Kullanım Zaman Dilimleri
+
+Smart Money kavramları, kurumsal emir akışının en belirgin şekilde izlendiği yüksek zaman dilimlerinde çok daha güvenilir sonuçlar verir.
+
+| Zaman Dilimi | Kullanım Amacı | Önerilen Mi? |
+|---|---|---|
+| 1m – 5m | Çok kısa vadeli scalping | ⚠️ Gürültülü, dikkatli kullanın |
+| 15m – 1H | Gün içi işlemler (intraday) | ✅ Uygun |
+| 4H | Swing trade yapısı ve bölge tespiti | ✅ En iyi sonuç |
+| Daily | Ana trend ve büyük yapı analizi | ✅ En iyi sonuç |
+| Weekly | Uzun vadeli kurumsal bölgeler | ✅ Referans olarak kullanın |
+
+<Info>
+  **Diğer indikatörlerle kombinasyon güçlü sonuçlar verir.** Smart Money, tek başına bir sinyal sistemi olarak değil, bir analiz çerçevesi olarak tasarlanmıştır. Trend Engine ile trend yönünü teyit edin, Scalpking Pro ile giriş zamanlamasını hassaslaştırın ve Risk Yönetimi indikatörü ile pozisyon büyüklüğünüzü otomatik hesaplatın. Bu dört aracı birlikte kullanmak, sinyal kalitesini ve işlem tutarlılığını önemli ölçüde artırır.
+</Info>
+
+## Sıkça Sorulan Sorular
+
+<Accordion title="Order Block ile destek/direnç arasındaki fark nedir?">
+  Geleneksel destek/direnç seviyeleri yalnızca fiyatın geri döndüğü bölgeleri işaret eder. Order Block ise kurumsal emirlerin tetiklendiği ve büyük likiditenin tüketildiği spesifik mumları tespit eder. Bu sayede "neden" sorusunu da yanıtlar: fiyat o bölgede döndü çünkü orada güçlü kurumsal alış/satış emri vardı.
+</Accordion>
+
+<Accordion title="FVG her zaman doldurulur mu?">
+  FVG'lerin büyük çoğunluğu zamanla fiyat tarafından doldurulur; ancak bu her zaman gerçekleşmez. Güçlü trend ortamlarında bazı boşluklar uzun süre açık kalabilir. FVG'yi tek başına bir giriş sinyali olarak değil, diğer yapısal onaylarla birlikte kullanmanız daha güvenli sonuçlar verir.
+</Accordion>
+
+<Accordion title="CHoCH görüldüğünde hemen pozisyon açmalı mıyım?">
+  Hayır. CHoCH, trendin değişebileceğine dair bir erken uyarıdır; kesin bir dönüş sinyali değildir. CHoCH'tan sonra oluşan ilk geri çekilmede (retracement) bir Order Block veya FVG bölgesine fiyatın gelmesini ve bu bölgede bir alt zaman dilimi onayı oluşmasını beklemek çok daha güvenlidir.
+</Accordion>

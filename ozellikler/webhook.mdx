@@ -1,0 +1,201 @@
+---
+title: "Webhook Entegrasyonu ile Trading Botlarına Sinyal Gönderin"
+sidebarTitle: "Webhook"
+description: "KripNet sinyallerini HTTP webhook ile botlarınıza, Telegram kanallarınıza ve 3Commas/Cornix gibi platformlara iletin."
+---
+
+Webhook, TradingView'deki bir alarm tetiklendiğinde belirlediğiniz bir URL'ye otomatik olarak HTTP POST isteği gönderen köprü mekanizmasıdır. Bu köprü sayesinde KripNet'in ürettiği alım/satım sinyalleri; kendi ticaret botunuza, Telegram veya Discord kanalınıza, 3Commas/Cornix gibi bot platformlarına ya da istediğiniz herhangi bir sunucuya milisaniyeler içinde iletilir. Webhook'u bir kez doğru yapılandırdığınızda KripNet sinyalleri tamamen otomatik bir ticaret akışına dönüşür ve siz hiçbir şeyi manuel olarak takip etmek zorunda kalmazsınız.
+
+## Kullanım Alanları
+
+<CardGroup cols={2}>
+  <Card title="Otomatik Ticaret Botları" icon="robot" href="/ozellikler/alarm-sistemi">
+    Kendi Node.js, Python veya herhangi bir dilde yazdığınız ticaret botuna sinyal göndererek borsa API'si aracılığıyla otomatik emir açın ve yönetin.
+  </Card>
+  <Card title="Telegram Bildirimleri" icon="send">
+    Telegram Bot API'si ile entegre bir sunucu üzerinden sinyalleri Telegram kanalınıza veya grubunuza anlık olarak iletin; abonelerinizi otomatik bilgilendirin.
+  </Card>
+  <Card title="Discord Bildirimleri" icon="discord">
+    Discord webhook URL'si oluşturarak sinyalleri doğrudan Discord sunucunuzdaki ilgili kanala gönderin. Bot koduna ihtiyaç duymadan saniyeler içinde kurulur.
+  </Card>
+  <Card title="3Commas Entegrasyonu" icon="arrows-rotate">
+    3Commas'ın TradingView webhook desteğini kullanarak KripNet sinyallerini DCA veya Grid botlarınıza yönlendirin; sinyale göre otomatik deal açın.
+  </Card>
+  <Card title="Cornix Entegrasyonu" icon="signal">
+    Cornix'in Telegram tabanlı otomatik ticaret sistemine KripNet sinyallerini aktararak risk yönetimi ve pozisyon büyüklüğü işlemlerini otomatikleştirin.
+  </Card>
+  <Card title="Özel Sunucu (Node.js / Python)" icon="server">
+    Express.js veya FastAPI ile birkaç satır kodda kendi webhook sunucunuzu kurun; sinyalleri istediğiniz borsa, veritabanı veya bildirim sistemine yönlendirin.
+  </Card>
+</CardGroup>
+
+## TradingView'de Webhook Kurulumu
+
+<Steps>
+  <Step title="Webhook URL'nizi Hazırlayın">
+    Sinyalleri alacak sunucunuzun ya da üçüncü taraf platformunuzun (3Commas, Cornix, Discord vb.) webhook URL'sini edinin. Henüz bir sunucunuz yoksa test aşamasında [webhook.site](https://webhook.site) adresini kullanabilirsiniz.
+  </Step>
+  <Step title="TradingView Alarm Penceresini Açın">
+    Grafiğin üst kısmındaki **saat simgesine** (⏰) tıklayın veya `Alt + A` kısayolunu kullanarak Alarm Yöneticisini açın, ardından **"+ Alarm Ekle"** butonuna tıklayın.
+  </Step>
+  <Step title="KripNet Göstergesini Koşul Olarak Seçin">
+    Alarm koşulu bölümünde **KripNet** göstergesini ve tetiklemek istediğiniz sinyal türünü (Buy Signal, Sell Signal, OB Touch vb.) seçin.
+  </Step>
+  <Step title="Bildirimler Sekmesine Geçin">
+    Alarm oluşturma penceresinde **"Bildirimler"** sekmesine geçin ve **"Webhook URL"** seçeneğinin yanındaki kutuyu işaretleyin.
+  </Step>
+  <Step title="Webhook URL'sini Girin">
+    Güvenlik tokenınızı içeren tam webhook URL'nizi yapıştırın. Örnek format: `https://sizin-sunucunuz.com/webhook?token=GIZLI_TOKEN`
+  </Step>
+  <Step title="Alarm Mesajını JSON Formatında Yazın">
+    "Mesaj" kutusuna aşağıdaki JSON yapısını yapıştırın ve ihtiyacınıza göre özelleştirin. TradingView dinamik değişkenleri kullanarak gerçek zamanlı veri ekleyebilirsiniz.
+  </Step>
+  <Step title="Alarmı Kaydedin ve Test Edin">
+    **"Oluştur"** butonuna tıklayın. Alarm oluştuktan sonra webhook.site veya kendi sunucunuzun loglarını kontrol ederek isteğin başarıyla alındığını doğrulayın.
+  </Step>
+</Steps>
+
+## Alarm Mesajı JSON Formatı
+
+TradingView alarm mesajınızı aşağıdaki JSON yapısına göre düzenleyin. Süslü parantez içindeki değerler TradingView tarafından otomatik olarak doldurulur:
+
+```json
+{
+  "action": "buy",
+  "symbol": "BTCUSDT",
+  "price": "{{close}}",
+  "time": "{{time}}",
+  "indicator": "kripnet"
+}
+```
+
+Daha kapsamlı bir mesaj yapısı için aşağıdaki genişletilmiş formatı kullanabilirsiniz:
+
+```json
+{
+  "action": "{{strategy.order.action}}",
+  "symbol": "{{ticker}}",
+  "exchange": "{{exchange}}",
+  "price": "{{close}}",
+  "high": "{{high}}",
+  "low": "{{low}}",
+  "volume": "{{volume}}",
+  "interval": "{{interval}}",
+  "time": "{{timenow}}",
+  "indicator": "kripnet",
+  "token": "GIZLI_TOKENINIZ"
+}
+```
+
+| Alan | Açıklama |
+|---|---|
+| `action` | `"buy"` veya `"sell"` — alarm türüne göre sabit yazın |
+| `symbol` | `{{ticker}}` — otomatik olarak parite adını ekler |
+| `price` | `{{close}}` — tetiklenme anındaki kapanış fiyatı |
+| `time` | `{{timenow}}` — ISO 8601 formatında güncel zaman |
+| `interval` | `{{interval}}` — zaman dilimi (dakika cinsinden, örn. `60`) |
+| `token` | URL yerine mesaj içine koyabileceğiniz güvenlik anahtarı |
+
+## Popüler Entegrasyonlar
+
+<Accordion title="3Commas Entegrasyonu">
+  3Commas'ta bir TradingView sinyali botu oluşturun ve botun webhook URL'sini kopyalayın. Alarm mesajınızı 3Commas'ın beklediği formata göre düzenleyin:
+
+  ```json
+  {
+    "message_type": "bot",
+    "bot_id": 12345678,
+    "email_token": "3commas_email_tokeniniz",
+    "delay_seconds": 0,
+    "pair": "USDT_BTC"
+  }
+  ```
+
+  3Commas dokümantasyonunda botunuzun tam mesaj formatını bulabilirsiniz. Bot ID ve e-posta tokenınızı 3Commas kontrol panelindeki bot ayarlarından alın.
+</Accordion>
+
+<Accordion title="Cornix Entegrasyonu">
+  Cornix, Telegram üzerinden çalışan bir otomasyon platformudur. Cornix'in TradingView entegrasyon özelliğini kullanarak belirlediğiniz kanaldan sinyal almasını sağlayabilirsiniz. Cornix'in sinyal mesaj formatını takip ederek alarm mesajınızı düzenleyin; ardından Cornix webhook URL'sini TradingView alarm ayarlarına ekleyin. Ayrıntılı format için Cornix'in resmi dokümantasyonuna başvurun.
+</Accordion>
+
+<Accordion title="Özel Node.js Sunucusu">
+  Express.js ile birkaç dakikada çalışan bir webhook sunucusu kurabilirsiniz:
+
+  ```javascript
+  const express = require('express');
+  const app = express();
+  app.use(express.json());
+
+  app.post('/webhook', (req, res) => {
+    const { token, action, symbol, price } = req.body;
+
+    // Token doğrulama
+    if (token !== process.env.WEBHOOK_SECRET) {
+      return res.status(401).json({ error: 'Yetkisiz erişim' });
+    }
+
+    console.log(`Sinyal: ${action} | ${symbol} @ ${price}`);
+    // Buraya borsa API çağrısını ekleyin
+
+    res.status(200).json({ status: 'ok' });
+  });
+
+  app.listen(3000, () => console.log('Webhook sunucusu çalışıyor: port 3000'));
+  ```
+</Accordion>
+
+<Accordion title="Özel Python (FastAPI) Sunucusu">
+  Python ekosistemini tercih ediyorsanız FastAPI ile hızlı ve asenkron bir webhook alıcısı kurabilirsiniz:
+
+  ```python
+  from fastapi import FastAPI, HTTPException
+  from pydantic import BaseModel
+  import os
+
+  app = FastAPI()
+
+  class WebhookPayload(BaseModel):
+      action: str
+      symbol: str
+      price: float
+      time: str
+      indicator: str
+      token: str
+
+  @app.post("/webhook")
+  async def receive_signal(payload: WebhookPayload):
+      if payload.token != os.getenv("WEBHOOK_SECRET"):
+          raise HTTPException(status_code=401, detail="Yetkisiz erişim")
+
+      print(f"Sinyal: {payload.action} | {payload.symbol} @ {payload.price}")
+      # Buraya borsa API çağrısını ekleyin
+      return {"status": "ok"}
+  ```
+</Accordion>
+
+<Accordion title="Discord Webhook Entegrasyonu">
+  Discord kanalınızda Kanal Ayarları → Entegrasyonlar → Webhook yolunu izleyerek bir webhook URL'si oluşturun. Discord'un beklediği JSON formatını kullanın:
+
+  ```json
+  {
+    "content": "🚀 KripNet Sinyali",
+    "embeds": [{
+      "title": "{{ticker}} — BUY Sinyali",
+      "description": "Fiyat: {{close}}\nZaman: {{timenow}}",
+      "color": 3066993
+    }]
+  }
+  ```
+
+  Bu formatla Discord'a doğrudan TradingView'den zengin içerikli mesaj gönderebilirsiniz; ayrı bir bot sunucusuna gerek kalmaz.
+</Accordion>
+
+## Güvenlik
+
+<Warning>
+Webhook endpoint'inizi **herkese açık** bırakmayın. URL'yi bilen herhangi biri sahte sinyal göndererek botunuzu istem dışı işlemlere yönlendirebilir. Bunun önüne geçmek için iki yöntemden birini uygulayın: ya URL'ye tahmin edilmesi güç rastgele bir token ekleyin (`?token=abc123xyz`) ya da mesaj gövdesinin içine `"token"` alanı koyup sunucu tarafında doğrulayın. Tokenınızı asla herkesle paylaşmayın; sızdığını düşündüğünüzde hemen değiştirin.
+</Warning>
+
+<Tip>
+Canlı işlemlere geçmeden önce webhook entegrasyonunuzu [webhook.site](https://webhook.site) ile test edin. Bu ücretsiz araç, gelen her HTTP isteğini gerçek zamanlı olarak gösterir; mesajın doğru formatta geldiğini, başlıkların (headers) eksiksiz olduğunu ve JSON yapısının geçerli olduğunu tek bakışta doğrulayabilirsiniz. Test başarılıysa aynı URL'yi gerçek sunucunuzun adresiyle değiştirin.
+</Tip>

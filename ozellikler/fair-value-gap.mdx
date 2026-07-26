@@ -1,0 +1,97 @@
+---
+title: "Fair Value Gap (FVG): Fiyat Boşluklarını Analiz Edin"
+sidebarTitle: "Fair Value Gap"
+description: "Piyasadaki fiyat verimsizliklerini otomatik tespit edin; doldurulmamış FVG bölgelerini giriş ve hedef noktası olarak kullanın."
+---
+
+Fair Value Gap (Adil Değer Boşluğu), piyasanın o kadar hızlı hareket ettiği anlarda ortaya çıkar ki alıcılar ve satıcılar arasında tam bir denge sağlanamaz ve grafikte bir "fiyat boşluğu" kalır. Teknik olarak üç ardışık mumun oluşturduğu bu yapıda, üçüncü mumun gölgesi birinci mumun gölgesiyle örtüşmez; aradaki boşluk, henüz test edilmemiş bir fiyat verimsizliğine işaret eder. KripNet bu boşlukları otomatik olarak tespit eder, renkli bölgeler hâlinde grafiğinize ekler ve fiyat geri döndüğünde sizi hazır hâlde bekletir.
+
+## FVG Nasıl Oluşur?
+
+Üç mumlu yapıyı şöyle düşünün:
+
+- **1. Mum:** Belirli bir yönde kapanır.
+- **2. Mum:** Aynı yönde güçlü biçimde ilerler (itici mum).
+- **3. Mum:** Açılışını yapar; ancak gölgesi 1. mumun gölgesine ulaşamaz.
+
+1. ile 3. mumun gölgeleri arasında kalan bu alan **Fair Value Gap**'tir. Piyasa bu aralığı atlamıştır; kurumsal akış bu bölgeyi geri doldurmak için ilerleyen seanslarda tekrar test edebilir.
+
+## FVG Türleri
+
+<CardGroup cols={2}>
+  <Card title="Bullish FVG" icon="chevrons-up">
+    Yukarı yönlü hızlı bir harekette oluşur. 1. mumun **üst gölgesi** ile 3. mumun **alt gölgesi** arasındaki boşluktur. Fiyat bu bölgeye geri indiğinde olası bir destek ve alım fırsatı sunar.
+  </Card>
+  <Card title="Bearish FVG" icon="chevrons-down">
+    Aşağı yönlü hızlı bir düşüşte oluşur. 1. mumun **alt gölgesi** ile 3. mumun **üst gölgesi** arasındaki boşluktur. Fiyat bu bölgeye geri yükseldiğinde olası bir direnç ve satış fırsatı sunar.
+  </Card>
+</CardGroup>
+
+## Fiyat Neden FVG'yi Doldurmaya Çalışır?
+
+Piyasalar denge arayışındadır. Hızlı fiyat hareketleri sırasında likidite eksikliği yaşanır; kurumsal oyuncular bu verimsizliği kapatmak ve daha adil bir fiyat seviyesi oluşturmak için söz konusu bölgelere geri döner. Bu davranış, FVG'leri hem **giriş noktası** hem de **fiyat hedefi** olarak kullanmaya son derece elverişli kılar.
+
+<Info>
+Üst zaman dilimlerinde (4 saat, günlük, haftalık) oluşan FVG'ler, düşük zaman dilimlerindekilere kıyasla çok daha güçlüdür. Piyasanın büyük oyuncuları bu boşlukları doldurmak için ağırlıklı olarak büyük zaman dilimlerindeki FVG'leri hedef alır. Strateji geliştirirken mutlaka üst zaman dilimindeki FVG'leri önceliklendirin.
+</Info>
+
+## KripNet Otomatik FVG Tespiti
+
+KripNet, seçtiğiniz zaman dilimi ve geriye dönük periyotta oluşan tüm FVG'leri tarar ve grafik üzerinde şu şekilde gösterir:
+
+- **Doldurulmamış FVG** → Parlak, dolu renk tonu (aktif potansiyel bölge)
+- **Doldurulmuş FVG** → Soluk / çizgili renk tonu (tarihe geçmiş bölge)
+
+Her FVG etiketinde oluşum zamanı, boşluk büyüklüğü (pip/dolar cinsinden) ve doluluk durumu yer alır. Bu bilgiler sayesinde tek bakışta hangi bölgelerin hâlâ aktif olduğunu görebilirsiniz.
+
+## Doldurulmuş ve Doldurulmamış FVG Takibi
+
+<Tabs>
+  <Tab title="Doldurulmamış FVG">
+    Fiyat henüz bu bölgeye dönmemiştir. Aktif bir giriş veya hedef bölgesi olarak göz önünde bulundurulmalıdır. KripNet bu FVG'leri görsel olarak öne çıkarır ve isterseniz fiyat bu bölgeye girdiğinde otomatik alarm kurabilirsiniz.
+  </Tab>
+  <Tab title="Kısmi Dolum">
+    Fiyat FVG bölgesine girmiş ancak tamamını doldurmamıştır. Bu durumda kalan boşluk hâlâ bir çekim noktası işlevi görebilir. KripNet, FVG dikdörtgenini fiyatın ulaştığı seviyeye kadar kırpar ve kalan açık alanı gösterir.
+  </Tab>
+  <Tab title="Tam Dolum">
+    Fiyat FVG bölgesini tamamen geçmiştir. Bölge artık etkisizleşmiştir; gösterge bunu soluk renk veya üzeri çizili etiketle işaretler. "Show Filled FVGs" ayarını kapatarak bu bölgeleri grafikten kaldırabilirsiniz.
+  </Tab>
+</Tabs>
+
+## FVG ile Giriş Stratejisi
+
+<Steps>
+  <Step title="Yönü Belirleyin">
+    Üst zaman diliminde (günlük veya 4 saatlik) trendin yönünü netleştirin. Yükseliş trendinde yalnızca Bullish FVG'lere, düşüş trendinde yalnızca Bearish FVG'lere odaklanın.
+  </Step>
+  <Step title="Aktif FVG'yi Seçin">
+    Grafikte belirlenen yönle örtüşen, doldurulmamış ve mümkün olduğunca yakın zamanda oluşmuş bir FVG bölgesi seçin. Üst zaman dilimindeki FVG'lere öncelik verin.
+  </Step>
+  <Step title="Alarmı Kurun">
+    KripNet'in alarm sistemi üzerinden, fiyat FVG bölgesine girdiğinde bildirim alacak şekilde alarm oluşturun. Böylece ekranı sürekli izlemek zorunda kalmazsınız.
+  </Step>
+  <Step title="Giriş Onayı Bekleyin">
+    Fiyat FVG bölgesine girdiğinde hemen pozisyon açmayın. Küçük zaman diliminde (15 dakika veya 1 saatlik) bir tersine dönüş mum yapısı (pin bar, engulfing) oluşmasını bekleyin.
+  </Step>
+  <Step title="Pozisyonu Yönetin">
+    Stop-loss'u FVG bölgesinin dışına (Bullish FVG için altına, Bearish FVG için üstüne) koyun. İlk hedef olarak bir sonraki yapısal seviyeyi ya da tamamlanmış bir Order Block'u kullanın.
+  </Step>
+</Steps>
+
+## Ayarlar
+
+<Accordion title="Minimum Gap Size (Minimum Boşluk Büyüklüğü)">
+Grafiğin gereksiz küçük boşluklarla dolmaması için minimum FVG büyüklüğünü belirleyin. Bu değeri fiyatın yüzdesi (örn. %0,1) ya da sabit pip sayısı olarak girebilirsiniz. Küçük zaman dilimlerinde daha düşük, büyük zaman dilimlerinde daha yüksek bir eşik kullanmak grafik okunabilirliğini artırır.
+</Accordion>
+
+<Accordion title="Show Filled FVGs (Doldurulmuş FVG'leri Göster)">
+Bu seçenek etkinleştirildiğinde fiyatın zaten geçtiği FVG'ler soluk rengiyle grafikte kalmaya devam eder. Geçmiş analizi ve back-test için değerlidir; canlı işlemler sırasında gereksiz gürültüyü azaltmak için kapatabilirsiniz.
+</Accordion>
+
+<Accordion title="Lookback Period (Geriye Dönük Periyot)">
+Göstergenin kaç mum geriye giderek FVG tarayacağını belirler. Daha uzun periyotlar daha fazla tarihi bölge gösterir; daha kısa periyotlar yalnızca güncel ve aktif FVG'lere odaklanmanızı sağlar. Varsayılan değer olarak **100** önerilir.
+</Accordion>
+
+<Accordion title="Renk Özelleştirmesi">
+Bullish ve Bearish FVG'ler için dolgu rengi, kenarlık rengi ve opaklık değerlerini bağımsız olarak ayarlayabilirsiniz. Doldurulmuş FVG'ler için ayrı bir opaklık seviyesi seçerek aktif ve pasif bölgeleri görsel olarak kolayca ayırt edebilirsiniz.
+</Accordion>

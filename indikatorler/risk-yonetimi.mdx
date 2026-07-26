@@ -1,0 +1,112 @@
+---
+title: "Risk Yönetimi: Otomatik Stop Loss ve Pozisyon Hesaplama"
+sidebarTitle: "Risk Yönetimi"
+description: "Risk Yönetimi indikatörü, hesap bakiyenize ve risk toleransınıza göre pozisyon büyüklüğünü, SL ve çoklu TP seviyelerini otomatik olarak hesaplar."
+---
+
+Başarılı bir trader olmak, kazandığınız işlem sayısından çok kaybettiğinizde ne kadar kaybettiğinizle doğrudan ilgilidir. Risk Yönetimi indikatörü, her işlemde sermayenizin belirli bir yüzdesinden fazlasını riske atmadan pozisyon açmanızı sağlayan otomatik bir hesaplama motorudur. ATR tabanlı stop loss hesaplaması, hesap büyüklüğüne orantılı pozisyon boyutu ve üç kademeli kâr alma seviyeleri ile hem zararlarınızı kontrol altında tutar hem de kazanan işlemlerden maksimum verim elde etmenizi sağlar. Sayılarla uğraşmak yerine stratejinize odaklanın; hesapları indikatör yapsın.
+
+## Temel Özellikler
+
+<CardGroup cols={2}>
+  <Card title="ATR Tabanlı Stop Loss" icon="circle-stop" href="#atr-sl">
+    Sabit pip yerine dinamik ATR değerine dayanan SL, piyasanın volatilitesine otomatik olarak uyum sağlar; ne çok dar ne de çok geniş SL sorunu yaşamazsınız.
+  </Card>
+  <Card title="Hesap Riskine Göre Pozisyon Boyutu" icon="calculator" href="#pozisyon-boyu">
+    Hesap bakiyenizi ve risk yüzdenizi girdiğinizde, o işlem için açılabilecek maksimum pozisyon büyüklüğü otomatik hesaplanır.
+  </Card>
+  <Card title="TP1 / TP2 / TP3 Seviyeleri" icon="bullseye" href="#tp-seviyeleri">
+    Üç kademeli kâr alma sistemi; pozisyonun bir bölümünü erken kapatarak riski sıfırlamanıza ve geri kalanını serbest bırakmanıza olanak tanır.
+  </Card>
+  <Card title="Risk/Ödül Görüntüsü" icon="scale-balanced" href="#risk-odul">
+    Her işlem için hesaplanan risk/ödül oranı grafik üzerinde gösterilir; yalnızca avantajlı oranlar sunan sinyalleri kabul etmenizi kolaylaştırır.
+  </Card>
+</CardGroup>
+
+## Ayarlar
+
+| Parametre | Varsayılan Değer | Açıklama |
+|---|---|---|
+| **Hesap Bakiyesi (USDT)** | 10.000 | Toplam trading hesabınızdaki kullanılabilir bakiye. |
+| **İşlem Başına Risk (%)** | 1 | Her işlemde riske atmayı kabul ettiğiniz hesap yüzdesi. |
+| **ATR Dönemi** | 14 | SL hesaplamasında kullanılan ATR periyodu. |
+| **ATR SL Çarpanı** | 1.5 | SL mesafesini belirler: SL = ATR × bu çarpan. |
+| **TP1 Çarpanı** | 1.5 | TP1 mesafesi: SL mesafesi × TP1 çarpanı. |
+| **TP2 Çarpanı** | 2.5 | TP2 mesafesi: SL mesafesi × TP2 çarpanı. |
+| **TP3 Çarpanı** | 4.0 | TP3 mesafesi: SL mesafesi × TP3 çarpanı. |
+| **TP'lerde Kapat (%)** | %40 / %35 / %25 | Her TP seviyesine ulaşıldığında pozisyonun yüzde kaçının kapatılacağını belirler. |
+
+## Kurulum
+
+<Steps>
+  <Step title="İndikatörü Ekleyin">
+    TradingView grafiğinize Risk Yönetimi indikatörünü ekleyin. İndikatör grafik üzerinde SL, TP1, TP2 ve TP3 çizgilerini otomatik olarak çizmeye başlar.
+  </Step>
+  <Step title="Hesap Bilgilerini Girin">
+    Ayarlar panelini açarak gerçek hesap bakiyenizi ve işlem başına risk yüzdenizi girin. Bu iki değer, pozisyon boyutu hesaplamasının temelidir.
+  </Step>
+  <Step title="ATR Parametrelerini Ayarlayın">
+    İşlem yaptığınız paritenin volatilitesine göre ATR dönemi ve SL çarpanını belirleyin. Daha volatil paritelerde çarpanı artırarak SL'nin çok sık tetiklenmesini önleyin.
+  </Step>
+  <Step title="Sinyali Onaylayın ve Pozisyonu Açın">
+    Giriş sinyali oluştuğunda indikatörün hesapladığı pozisyon büyüklüğünü kullanarak işlemi açın. TP ve SL seviyelerini grafikten okuyarak borsanıza girin.
+  </Step>
+  <Step title="Kademeli Kâr Alın">
+    Fiyat TP1'e ulaştığında pozisyonun %40'ını kapatın ve SL'yi giriş noktasına taşıyın (break-even). TP2'de %35'i daha kapatın, kalan %25'i TP3'e veya trailing stop ile yönetin.
+  </Step>
+</Steps>
+
+## Örnek Hesaplama
+
+Aşağıdaki senaryo, varsayılan ayarlarla gerçek bir işlemin nasıl hesaplandığını göstermektedir.
+
+> **Senaryo:** BTC/USDT işlemi, giriş fiyatı $65.000, ATR = $800
+
+| Kalem | Hesaplama | Sonuç |
+|---|---|---|
+| **Hesap Bakiyesi** | — | $10.000 |
+| **Risk Yüzdesi** | %1 | $100 riskedilecek |
+| **SL Mesafesi** | $800 × 1.5 | $1.200 |
+| **Pozisyon Büyüklüğü** | $100 ÷ $1.200 | ~0.0833 BTC |
+| **SL Seviyesi** | $65.000 − $1.200 | $63.800 |
+| **TP1 Seviyesi** | $65.000 + ($1.200 × 1.5) | $66.800 |
+| **TP2 Seviyesi** | $65.000 + ($1.200 × 2.5) | $68.000 |
+| **TP3 Seviyesi** | $65.000 + ($1.200 × 4.0) | $69.800 |
+| **Risk/Ödül (TP2)** | $3.000 ÷ $1.200 | 1 : 2.5 |
+
+Bu örnekte $10.000'lık hesabın yalnızca $100'ı (%1) riske girmiştir. SL tetiklenirse kaybedilen miktar bu kadardır; ancak TP3'e kadar ulaşılırsa $400 kâr elde edilebilir (1:4 R/R).
+
+<Note>
+  Yukarıdaki hesaplama kaldıraçsız (1x) işlem için geçerlidir. Kaldıraçlı işlemlerde pozisyon büyüklüğü farklı hesaplanır; kaldıraç kullanıyorsanız risk yüzdesini buna göre düşürmeniz şiddetle tavsiye edilir.
+</Note>
+
+## Risk Yüzdesi Referans Tablosu
+
+Hangi risk yüzdesini seçmeniz gerektiğini belirlemek için aşağıdaki tabloyu referans olarak kullanabilirsiniz.
+
+| Deneyim Seviyesi | Önerilen Risk / İşlem | Açıklama |
+|---|---|---|
+| Yeni Başlayan | %0.5 | Piyasayı öğrenirken sermayeyi koruma önceliklidir. |
+| Orta Seviye | %1 | Çoğu profesyonel trader tarafından standart kabul edilir. |
+| İleri Seviye | %1.5 – %2 | Yüksek kalite setuplarda kullanılabilir; disiplin şarttır. |
+| Profesyonel | %2 – %3 | Yalnızca kanıtlanmış, yüksek winrate stratejilerinde uygulanır. |
+
+## Uyarılar
+
+<Warning>
+  **Stop loss kullanmadan asla pozisyon açmayın.** Stop loss koymak "zarar etmeyi kabul etmek" değil, hesabınızın geri kalanını korumak için aldığınız bilinçli bir karardır. Stop loss'suz açılan tek bir pozisyon, uzun sürede biriktirdiğiniz tüm kazancı birkaç dakikada silebilir. Risk Yönetimi indikatörü size her işlem için bir SL seviyesi hesaplar; bu seviyeyi her zaman kullanın.
+</Warning>
+
+<Warning>
+  **Hesap bakiyesini güncel tutun.** İndikatörün pozisyon boyutu hesaplaması, girdiğiniz bakiye değerine dayanır. Hesabınızda büyük bir kazanç ya da kayıp olduktan sonra bakiye parametresini güncellemeyi unutmayın; aksi hâlde hesaplanan pozisyon büyüklükleri gerçekle örtüşmez ve planlanan risk yüzdesi korunamamış olur.
+</Warning>
+
+## Sıkça Sorulan Sorular
+
+<Accordion title="ATR çarpanını nasıl seçmeliyim?">
+  ATR çarpanı, SL'nin ne kadar geniş olacağını belirler. Çarpanı artırdığınızda SL daha geniş olur; bu, stop'un erken tetiklenmesini önler ancak her stop tetiklendiğinde kayıp miktarı artar. Başlangıç noktası olarak BTC ve ETH için 1.5, daha volatil altcoin'ler için 2.0–2.5 değerlerini deneyebilirsiniz. Geçmiş verilerle (backtesting) en uygun değeri kendi stratejiniz için optimize edin.
+</Accordion>
+
+<Accordion title="Kaldıraçlı işlemlerde pozisyon boyutunu nasıl hesaplamalıyım?">
+  Kaldıraçlı işlemlerde nominal pozisyon büyüklüğünü kaldıraç oranına bölmeniz gerekir. Örneğin hesaplanan pozisyon büyüklüğü 0.1 BTC ise ve 10x kaldıraç kullanıyorsanız, borsada teminat olarak yatırmanız gereken miktar 0.01 BTC değerine eşdeğer USDT'dir. Ancak stop loss tetiklendiğinde gerçek kayıp yine de $100 (hesap riskinin %1'i) olacaktır — kaldıraç bu hesaplamayı değiştirmez.
+</Accordion>

@@ -1,0 +1,83 @@
+---
+title: "Al/Sat Sinyalleri ile Doğru Giriş Noktası Bulun"
+sidebarTitle: "Al/Sat Sinyalleri"
+description: "KripNet'in algoritmik al/sat sinyalleri ile grafik üzerinde en güçlü giriş noktalarını tespit edin ve işlemlerinizi güvenle açın."
+---
+
+KripNet, fiyat hareketini, hacim verilerini ve çoklu teknik göstergeleri gerçek zamanlı olarak birleştirerek grafik üzerinde doğrudan al/sat sinyalleri üretir. Bu sinyaller, sezgiye değil matematiksel hesaplamalara dayandığından her borsa ve her zaman diliminde tutarlı bir analiz deneyimi sunar. Sinyallerin nasıl oluştuğunu ve nasıl yorumlanacağını anladığınızda, gürültüden arınmış ve net bir şekilde pozisyon açma kararı verebilirsiniz.
+
+## Sinyal Türleri
+
+KripNet beş farklı sinyal gücü seviyesi üretir. Her seviye, altta yatan koşulların ne kadar güçlü bir şekilde hizalandığını gösterir.
+
+<CardGroup cols={2}>
+  <Card title="💚 Güçlü Al (Strong Buy)" icon="circle-arrow-up">
+    Birden fazla gösterge aynı anda yükseliş yönünde hizalanmıştır. Trend, hacim ve momentum aynı anda alım sinyali vermektedir. En yüksek öncelikli sinyal türüdür.
+  </Card>
+  <Card title="🟢 Al (Buy)" icon="arrow-up">
+    Koşulların büyük bölümü yükseliş yönünü işaret etmektedir; ancak teyit edici faktörlerin bir kısmı henüz tam olarak oluşmamıştır. Dikkatli bir giriş için uygundur.
+  </Card>
+  <Card title="⚪ Nötr (Neutral)" icon="minus">
+    Piyasa yön kararsızlığı içindedir. Alım ya da satım için güçlü bir baskı yoktur. Bu sinyalde pozisyon açmaktan kaçının.
+  </Card>
+  <Card title="🔴 Sat (Sell)" icon="arrow-down">
+    Koşulların büyük bölümü düşüş yönünü işaret etmektedir. Mevcut uzun pozisyonları kapatmak veya short açmak için değerlendirilebilir.
+  </Card>
+  <Card title="❤️ Güçlü Sat (Strong Sell)" icon="circle-arrow-down">
+    Birden fazla gösterge aynı anda düşüş yönünde hizalanmıştır. Trend, hacim ve momentum aynı anda satış sinyali vermektedir. En yüksek öncelikli düşüş sinyalidir.
+  </Card>
+</CardGroup>
+
+## Grafik Üzerinde Sinyaller Nasıl Görünür?
+
+KripNet, sinyalleri grafik üzerinde görsel olarak işaretler; böylece analiz ekranınıza baktığınızda giriş noktalarını anında fark edebilirsiniz.
+
+| Sinyal Türü | Renk | Sembol | Konum |
+|---|---|---|---|
+| Güçlü Al | Koyu Yeşil | ▲ Ok + "BUY" etiketi | Mumluk altı |
+| Al | Açık Yeşil | ▲ Ok | Mumluk altı |
+| Nötr | Gri | — | Yok |
+| Sat | Açık Kırmızı | ▼ Ok | Mumluk üstü |
+| Güçlü Sat | Koyu Kırmızı | ▼ Ok + "SELL" etiketi | Mumluk üstü |
+
+Okların üzerine fareyle geldiğinizde, sinyalin oluşmasına katkıda bulunan göstergeler ve güç skoru gibi ek bilgileri içeren bir açılır pencere görüntülenir.
+
+## Sinyal Teyidi: Daha Güvenilir Girişler için Üç Kural
+
+Bir sinyal ne kadar güçlü olursa olsun, ek teyit faktörleri aramak işlem başarı oranınızı önemli ölçüde artırır.
+
+<Steps>
+  <Step title="Hacim Teyidi">
+    Sinyal mumunun hacminin, son 20 mumun ortalama hacminin en az %150'si kadar olmasına dikkat edin. Yüksek hacimli sinyaller, piyasa katılımcılarının büyük çoğunluğunun aynı yönde hareket ettiğini gösterir.
+  </Step>
+  <Step title="Trend Hizalaması">
+    Sinyalin, bulunduğunuz zaman diliminin genel trendiyle aynı yönde olduğunu doğrulayın. Yükselen trendde yalnızca al sinyallerini, düşen trendde yalnızca sat sinyallerini değerlendirin.
+  </Step>
+  <Step title="Üst Zaman Dilimi Onayı">
+    Örneğin 1 saatlik grafikteki bir al sinyalini, 4 saatlik ya da günlük grafikteki genel trend yönüyle karşılaştırın. Üst zaman dilimi aynı yönü destekliyorsa sinyalin güvenilirliği artar.
+  </Step>
+</Steps>
+
+## Gelişmiş Filtre Seçenekleri
+
+<Accordion title="Sinyal Hassasiyetini Ayarlama">
+  KripNet gösterge ayarlarından **Sinyal Hassasiyeti** kaydırıcısını kullanarak sinyal sıklığını kontrol edebilirsiniz. Düşük hassasiyet daha az ama daha güçlü sinyaller üretirken, yüksek hassasiyet daha fazla ancak daha küçük hareketlerde de sinyal gösterir. Scalping için yüksek, swing trading için düşük hassasiyet önerilir.
+</Accordion>
+
+<Accordion title="Zaman Dilimi Bazlı Filtreleme">
+  Gösterge ayarlarından yalnızca belirli zaman dilimlerinde sinyal üretilmesini sağlayabilirsiniz. Bu özellik, çoklu grafik takibi yaparken gereksiz bildirimleri azaltır ve odaklanmanızı kolaylaştırır.
+</Accordion>
+
+<Accordion title="Alarm Kurulumu">
+  TradingView'in alarm sistemi üzerinden KripNet sinyallerine otomatik bildirim atayabilirsiniz. Sinyal oluştuğunda e-posta, SMS veya uygulama bildirimi alarak grafik başında beklemek zorunda kalmazsınız.
+</Accordion>
+
+---
+
+<Tip>
+  Bir sinyal oluştuğunda hemen harekete geçmeyin. Sinyalin oluştuğu **mumun kapanmasını bekleyin**; kapanmadan önce sinyal iptal olabilir veya yön değiştirebilir. Mum kapandıktan sonra sinyal hâlâ geçerliyse işlemi değerlendirin.
+</Tip>
+
+<Warning>
+  KripNet sinyalleri yalnızca teknik analiz araçlarıdır ve **finansal tavsiye niteliği taşımaz**. Kripto para piyasaları yüksek risk içerir; her işlemde kaybetmeyi göze alabileceğiniz miktarı kullanın ve kendi araştırmanızı yapmayı ihmal etmeyin.
+</Warning>

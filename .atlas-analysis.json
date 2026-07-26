@@ -1,0 +1,131 @@
+{
+  "projectType": "saas",
+  "projectName": "KripNet",
+  "projectDescription": "KripNet, TradingView üzerinde çalışan profesyonel indikatörler ve algoritmik işlem sinyalleri sunan bir kripto trading platformudur.",
+  "theme": "maple",
+  "primaryColor": "#ef7025",
+  "lightColor": "#eec9bc",
+  "darkColor": "#4fa1ab",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Başlarken",
+        "groups": [
+          {
+            "group": "Giriş",
+            "pages": [
+              "baslangic/nedir",
+              "baslangic/hesap-olusturma",
+              "baslangic/lisans-satin-alma"
+            ]
+          },
+          {
+            "group": "Kurulum",
+            "pages": [
+              "baslangic/tradingview-kurulumu",
+              "baslangic/aktivasyon"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "İndikatörler",
+        "groups": [
+          {
+            "group": "İndikatörler",
+            "pages": [
+              "indikatorler/scalpking-pro",
+              "indikatorler/smart-money",
+              "indikatorler/trend-engine",
+              "indikatorler/risk-yonetimi",
+              "indikatorler/dashboard"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Özellikler",
+        "groups": [
+          {
+            "group": "Sinyal & Analiz",
+            "pages": [
+              "ozellikler/al-sat-sinyalleri",
+              "ozellikler/atr-stop-loss",
+              "ozellikler/tp1-tp2-tp3",
+              "ozellikler/rsi-divergence",
+              "ozellikler/market-structure"
+            ]
+          },
+          {
+            "group": "Smart Money",
+            "pages": [
+              "ozellikler/order-block",
+              "ozellikler/fair-value-gap",
+              "ozellikler/destek-direnc"
+            ]
+          },
+          {
+            "group": "Alarm & Otomasyon",
+            "pages": [
+              "ozellikler/alarm-sistemi",
+              "ozellikler/webhook"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Eğitimler",
+        "groups": [
+          {
+            "group": "Başlangıç",
+            "pages": [
+              "egitimler/yeni-baslayanlar",
+              "egitimler/btc-ornegi",
+              "egitimler/eth-ornegi"
+            ]
+          },
+          {
+            "group": "Strateji",
+            "pages": [
+              "egitimler/scalping",
+              "egitimler/day-trading"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Destek",
+        "groups": [
+          {
+            "group": "Yardım",
+            "pages": [
+              "destek/sss",
+              "destek/terimler-sozlugu",
+              "destek/degisiklik-gecmisi",
+              "destek/iletisim"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "TradingView entegrasyonu ile profesyonel indikatörler",
+    "Al/Sat sinyalleri ile algoritmik işlem desteği",
+    "ATR tabanlı Stop Loss ve Take Profit seviyeleri (TP1, TP2, TP3)",
+    "Smart Money Concepts: Order Block ve Fair Value Gap analizi",
+    "RSI Divergence tespiti",
+    "Market Structure (BOS/CHoCH) analizi",
+    "Destek & Direnç seviyeleri",
+    "Webhook ile otomatik alarm ve bot entegrasyonu",
+    "Scalpking Pro ile kısa vadeli scalping stratejileri",
+    "Dashboard ile tüm verilerin tek ekranda görüntülenmesi"
+  ],
+  "publicApiSurface": [
+    "TradingView Pine Script indikatörleri",
+    "Webhook alarm URL'leri",
+    "Al/Sat sinyal bildirimleri",
+    "Alarm sistemi (TradingView Alerts)",
+    "Lisans aktivasyon sistemi"
+  ]
+}

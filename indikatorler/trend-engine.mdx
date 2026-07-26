@@ -1,0 +1,111 @@
+---
+title: "Trend Engine: Çoklu Zaman Diliminde Trend Analizi"
+sidebarTitle: "Trend Engine"
+description: "Trend Engine, birden fazla zaman dilimini eş zamanlı analiz ederek trend yönünü, gücünü ve uyumunu tek bir panelde görselleştiren çok katmanlı bir trend aracıdır."
+---
+
+Piyasada hangi yönde işlem yapacağınızı belirlemek, başarılı trading'in temel taşıdır. Trend Engine, 9 farklı zaman dilimindeki trend durumunu gerçek zamanlı olarak hesaplar ve tek bir gösterge panosu üzerinde görselleştirir. İndikatör yalnızca "yukarı mı, aşağı mı?" sorusunu yanıtlamakla kalmaz; aynı zamanda trendin ne kadar güçlü olduğunu ölçer ve zaman dilimlerinin birbirleriyle ne ölçüde uyumlu olduğunu gösterir. Böylece hem kısa vadeli scalper'lar hem de uzun vadeli swing trader'lar kendi stratejileri için en uygun giriş-çıkış zamanlamalarını saptayabilir.
+
+## Temel Özellikler
+
+<CardGroup cols={2}>
+  <Card title="Trend Yönü Göstergesi" icon="arrow-trend-up" href="#trend-yonu">
+    Her zaman dilimi için yükselen (bullish), düşen (bearish) veya nötr (yatay) trend durumunu renk kodlu olarak gösterir.
+  </Card>
+  <Card title="Trend Güç Ölçeri" icon="gauge-high" href="#trend-gucu">
+    0–100 arasında normalleştirilmiş bir skor ile mevcut trendin ne kadar güçlü olduğunu ölçer; zayıf trendlerde düşük riskli kalmanızı sağlar.
+  </Card>
+  <Card title="Çoklu Zaman Dilimi Paneli" icon="table-columns" href="#mtf-panel">
+    1m'den Weekly'e kadar seçtiğiniz zaman dilimlerini tek bir tablo üzerinde görüntüler; ekrandan ekrana geçme zorunluluğunu ortadan kaldırır.
+  </Card>
+  <Card title="Bulut / Ribbon Görselleştirme" icon="cloud" href="#bulut">
+    Grafiğin üzerinde renk değiştiren bir bulut (cloud) katmanı çizer; trendin görsel olarak hızlıca kavranmasını kolaylaştırır.
+  </Card>
+</CardGroup>
+
+## Ayarlar
+
+| Parametre | Varsayılan Değer | Açıklama |
+|---|---|---|
+| **Hassasiyet** | 14 | Trend hesaplamasında kullanılan dönem uzunluğu. Düşük değerler daha hızlı, yüksek değerler daha yavaş sinyal üretir. |
+| **Gösterilecek ZD 1** | 15m | MTF panelinde görüntülenecek birinci zaman dilimi. |
+| **Gösterilecek ZD 2** | 1H | MTF panelinde görüntülenecek ikinci zaman dilimi. |
+| **Gösterilecek ZD 3** | 4H | MTF panelinde görüntülenecek üçüncü zaman dilimi. |
+| **Gösterilecek ZD 4** | Daily | MTF panelinde görüntülenecek dördüncü zaman dilimi. |
+| **Bulut Görünümü** | Açık | Grafik üzerindeki renk kodlu bulut katmanını açar veya kapatır. |
+| **Renk Teması** | Klasik | Yeşil/kırmızı (Klasik), mavi/turuncu (Renkli) veya açık/koyu (Monorom) temalarından birini seçin. |
+| **Güç Eşiği** | 50 | Bu değerin üzerindeki trend güç skorları "aktif trend" olarak kabul edilir. |
+
+## Farklı Kullanım Senaryoları
+
+<Tabs>
+  <Tab title="Scalping (1m – 15m)">
+    Scalping stratejilerinde Trend Engine'i önce yüksek zaman dilimlerinde çalıştırın, ardından küçük zaman dilimlerine geçin.
+
+    **Önerilen Yapılandırma:**
+    - ZD 1: 1m — anlık momentum takibi
+    - ZD 2: 5m — kısa vadeli trend
+    - ZD 3: 15m — scalp yönü belirleyici
+    - ZD 4: 1H — ana trend filtresi
+
+    **Kullanım Mantığı:**
+
+    MTF panelinde 1H, 15m ve 5m'nin tamamı aynı rengi (yeşil veya kırmızı) gösterdiğinde trend uyumu güçlüdür. Bu durumda uyumlu yöndeki Scalpking Pro sinyallerini işleme alın. 1m hâlâ karşı renkteyse birkaç mum daha bekleyerek uyumun tamamlanmasını gözlemleyin.
+
+    <Tip>
+      Scalping'de en yüksek başarı oranı, 4 zaman diliminin de aynı yönde olduğu **"tam uyum"** anlarında elde edilir. Bu anlar az gelir; sabırla bekleyin.
+    </Tip>
+  </Tab>
+  <Tab title="Swing Trading (4H – Daily)">
+    Swing trading stratejilerinde Trend Engine ana trendin yönünü ve gücünü netleştirmek için kullanılır.
+
+    **Önerilen Yapılandırma:**
+    - ZD 1: 4H — birincil trend
+    - ZD 2: Daily — ikincil trend
+    - ZD 3: Weekly — uzun vadeli referans
+    - ZD 4: 1H — giriş zamanlaması
+
+    **Kullanım Mantığı:**
+
+    Daily ve Weekly trendin aynı yönde olduğunu onayladıktan sonra 4H'da geri çekilme (pullback) bölgelerini arayın. Trend güç skoru 60'ın üzerindeyse trendin süreceği olasılığı yüksektir; pullback'lerde pozisyon eklemek mantıklı olabilir. Trend güç skoru 40'ın altına düştüğünde ise yeni pozisyon açmaktan kaçının.
+
+    <Tip>
+      Swing işlemlerde trend değişiminin erken sinyalini yakalamak için Weekly zaman diliminde **bulut renk değişimini** izleyin. Bulut kırmızıdan yeşile döndüğünde büyük tersine dönüşlerin başlangıç noktasında olabilirsiniz.
+    </Tip>
+  </Tab>
+  <Tab title="Yatay Piyasa Tespiti">
+    Trend Engine yalnızca trend olan ortamları değil, trendsiz (yatay) piyasaları da tespit etmede son derece etkilidir.
+
+    **Yatay Piyasa Göstergeleri:**
+    - MTF panelinde birden fazla zaman dilimi "nötr" (gri) görünüyor.
+    - Trend güç skoru sürekli olarak 35–50 bandında salınıyor.
+    - Bulut rengi sık sık değişiyor veya renksiz görünüyor.
+
+    **Ne Yapmalısınız?**
+
+    Trend gücü düşük ve zaman dilimleri arasında uyum yoksa yeni pozisyon açmak yerine mevcut pozisyonları yönetmeye odaklanın. Yatay piyasalarda scalping stratejileri trend takip stratejilerine kıyasla daha iyi performans gösterir; Scalpking Pro'yu range sinyalleri için ön plana çıkarabilirsiniz.
+  </Tab>
+</Tabs>
+
+## Trend Uyumu Hakkında
+
+<Tip>
+  **Zaman dilimlerini hizalamak kazanma olasılığınızı artırır.** Piyasada işlem yaparken en güçlü fırsatlar, birden fazla zaman diliminin aynı yönü gösterdiği anlarda ortaya çıkar. Trend Engine'in MTF panelinde en az 3 zaman dilimi aynı rengi gösteriyorsa bu "yüksek kalite fırsat" sinyalidir; pozisyon büyüklüğünüzü biraz artırmayı değerlendirebilirsiniz. Tersine, zaman dilimleri karışık sonuçlar veriyorsa daha küçük pozisyonlarla veya hiç pozisyonsuz bekleyerek seçici davranın.
+</Tip>
+
+## Sıkça Sorulan Sorular
+
+<Accordion title="Trend Engine hangi hesaplama yöntemini kullanıyor?">
+  Trend Engine, EMA (Üstel Hareketli Ortalama), ATR (Ortalama Gerçek Aralık) ve momentum osilatörlerini bir araya getiren özel bir bileşik algoritma kullanır. Yalnızca tek bir göstergeye dayanmak yerine bu üç farklı yaklaşımı ağırlıklı olarak birleştirerek hem hız hem de güvenilirlik dengesi sağlar.
+</Accordion>
+
+<Accordion title="Trend güç skoru nasıl yorumlanmalı?">
+  - **0–35:** Çok zayıf veya yok (yatay piyasa). Trend takip stratejilerinden kaçının.
+  - **35–55:** Zayıf trend. Küçük pozisyonlarla temkinli yaklaşın.
+  - **55–75:** Orta güçlü trend. Standart pozisyon büyüklükleriyle işlem yapılabilir.
+  - **75–100:** Güçlü trend. Tüm zaman dilimleri uyumluysa pozisyon büyüklüğünü artırmayı düşünebilirsiniz.
+</Accordion>
+
+<Accordion title="Bulut ne zaman renk değiştirir?">
+  Bulut rengi, trendin yönü değiştiğinde dönüşüme başlar. Ancak renk değişiminin tamamlanması birkaç mum alabilir. Bu geçiş dönemi, piyasanın yön aradığı belirsiz bir faza karşılık gelir; bu sürede yeni pozisyon açmak yerine mevcut pozisyonları koruyun veya bekleyin.
+</Accordion>

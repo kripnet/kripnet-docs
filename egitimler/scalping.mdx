@@ -1,0 +1,190 @@
+---
+title: "Scalping Stratejisi: KripNet ile Hızlı İşlem Yapın"
+sidebarTitle: "Scalping"
+description: "KripNet ile kripto scalping: en iyi zaman dilimleri, giriş/çıkış kuralları, seans saatleri, risk yönetimi ve psikoloji rehberi."
+---
+
+Scalping, kısa zaman dilimlerinde küçük fiyat hareketlerinden hızlıca kâr elde etmeye dayanan bir işlem tarzıdır. Doğru uygulandığında yüksek frekanslı, disiplinli ve sistematik bir yaklaşım sunar; ancak yanlış uygulandığında aşırı işlem, duygusal kararlar ve hızlı sermaye kaybına zemin hazırlar. Bu rehber, KripNet araçlarını scalping için nasıl optimize edeceğinizi, hangi kurallara uyacağınızı ve psikolojik tuzaklardan nasıl kaçınacağınızı kapsamlı biçimde açıklamaktadır.
+
+<Warning>
+Scalping, tüm ticaret tarzları arasında en yüksek disiplin ve hızlı karar verme kapasitesi gerektirenidir. Duygusal, yorgun veya dikkatiniz dağınıkken scalping yapmayın. Tek bir kontrol dışı işlem, önceki birçok kazançlı işlemin getirdiği kârı silebilir. Eğer kendinizi "sadece bir işlem daha" yaparken buluyorsanız, o an oturumu kapatma zamanıdır.
+</Warning>
+
+---
+
+## En İyi Zaman Dilimleri
+
+<CardGroup cols={4}>
+  <Card title="1 Dakika (1m)" icon="stopwatch">
+    En hızlı scalping. Yoğun gürültü içerir; yalnızca çok deneyimli scalperlara önerilir. Sinyal sayısı yüksek, doğruluk oranı görece düşük.
+  </Card>
+  <Card title="3 Dakika (3m)" icon="clock">
+    1m'den daha az gürültü, hâlâ hızlı sinyaller. Başlangıç seviyesi scalperlar için iyi bir orta yol.
+  </Card>
+  <Card title="5 Dakika (5m)" icon="hourglass-half">
+    Çoğu scalper için önerilen başlangıç noktası. Hem hız hem de sinyal kalitesi arasında denge sunar.
+  </Card>
+  <Card title="15 Dakika (15m)" icon="timer">
+    "Yavaş scalping" olarak da bilinir. En yüksek sinyal kalitesi, en az gürültü. Yeni başlayanlar için en güvenli scalping zaman dilimi.
+  </Card>
+</CardGroup>
+
+<Tip>
+Scalping'e yeni başlıyorsanız **15 dakikalık grafikle** başlayın. Sinyaller daha net, tepki süresi daha uzun ve duygusal baskı daha azdır. 1m veya 3m grafiklere geçmek için en az birkaç ay 15m deneyimine ihtiyacınız var.
+</Tip>
+
+---
+
+## Önerilen Göstergeler
+
+### Birincil: Scalpking Pro
+
+Scalpking Pro, scalping için tasarlanmış ana sinyal motorudur. Alım (yeşil ok) ve satım (kırmızı ok) sinyalleri üretir; her sinyalle birlikte ATR tabanlı stop loss ve kâr alma seviyeleri otomatik olarak hesaplanır.
+
+Scalping'de Scalpking Pro'yu şu şekilde kullanın:
+- Sinyal mumunun **kapanışını** bekleyin, sonra işleme girin.
+- ATR stop loss seviyesini kesinlikle kullanın; elle stop koymayın.
+- Kâr alma seviyelerine ulaşıldığında gecikmeden çıkın.
+
+### Yön Filtresi: Trend Engine
+
+Trend Engine, Scalpking Pro sinyallerini filtrelemek için kullanılır:
+- **Yeşil trend:** Yalnızca yeşil okları (alım) değerlendirin.
+- **Kırmızı trend:** Yalnızca kırmızı okları (satım) değerlendirin.
+- **Nötr / gri:** İşlem yapmayın; piyasa yön arıyor.
+
+Trende karşı yönde sinyal geldiğinde — ne kadar güçlü görünürse görünsün — o sinyali atlayın.
+
+---
+
+## Giriş Kuralları
+
+Bir scalp işlemine girmeden önce aşağıdaki **üç koşulun tamamının** sağlandığından emin olun:
+
+<Steps>
+  <Step title="Sinyal Trend Yönünde Olmalı">
+    Scalpking Pro sinyali, Trend Engine'in gösterdiği yönle aynı doğrultuda mı? Örneğin Trend Engine yeşilse sinyal de yeşil ok olmalı. Ters yönde giriş yapmak, başarısızlık olasılığını önemli ölçüde artırır.
+  </Step>
+  <Step title="Hacim Onayı">
+    Sinyal anında veya hemen önceki mumda hacim ortalamanın üstünde mi? Hacim onayı olmayan sinyaller "kuru" sinyallerdir ve daha sık başarısız olur. TradingView'daki hacim göstergesini grafike ekleyerek bunu kontrol edin.
+  </Step>
+  <Step title="Yakında Büyük Direnç/Destek Yok">
+    Giriş noktanızın hemen üstünde (alım için) veya hemen altında (satım için) güçlü bir direnç/destek seviyesi var mı? Varsa kâr alma hedefiniz o seviyenin gerisinde kalabilir ve risk/ödül oranı bozulur. Bu durumda işlemi atlayın.
+  </Step>
+</Steps>
+
+---
+
+## Çıkış Kuralları
+
+Scalping'de giriş kadar çıkış da kritiktir. Gerekenden uzun süre pozisyonda kalmak kazancı eritir.
+
+### Kâr Alma
+
+- **Hedef kâr aralığı:** %0.3 – %0.8 (giriş fiyatına göre)
+- Scalpking Pro'nun önerdiği TP seviyesine ulaştığınızda pozisyonu kapatın.
+- Küçük hedeflere "bu kadar az" diye bakmayın; 20 başarılı scalp günde önemli bir getiri sağlar.
+
+### Zarar Durdur
+
+- **Stop loss aralığı:** %0.2 – %0.5 (ATR tabanlı)
+- Stop loss'u asla kaldırmayın veya uzatmayın.
+- Fiyat stop loss seviyenize ulaştıysa sisteminiz size "bu işlem çalışmıyor" mesajını veriyor; dinleyin.
+
+### Geceye Pozisyon Taşımayın
+
+Scalp işlemleri gün içinde açılır ve gün içinde kapatılır. Açık scalp pozisyonunu geceye bırakmayın; gece açıklanan haberler veya düşük likidite ortamı stop loss'unuzu beklenmedik seviyelerde tetikleyebilir.
+
+---
+
+## En İyi Seans Saatleri
+
+Kripto piyasaları 7/24 açık olsa da tüm saatler eşit değildir. Yüksek likidite ve hacim, daha güvenilir sinyaller ve daha dar spread'ler anlamına gelir.
+
+<Tabs>
+  <Tab title="Londra/NY Örtüşmesi (En İyi)">
+    **14:00 – 17:00 UTC**
+
+    Londra ve New York seansleri bu saatlerde örtüşür. Kripto piyasasındaki en yüksek hacim ve volatilite bu dönemde gerçekleşir. Scalping için altın saatler:
+    - Güçlü, net sinyal hareketleri
+    - Hızlı fiyat onayları
+    - Dar spread'ler
+    - Yüksek likidite
+
+    **Türkiye saatiyle:** 17:00 – 20:00 (yaz saati uygulamasına göre değişir)
+  </Tab>
+  <Tab title="Londra Açılışı (Çok İyi)">
+    **08:00 – 11:00 UTC**
+
+    Londra seansinin açılışı ikinci en iyi dönemdir. Asya seansinin uykuya yattığı ve Londra'nın devreye girdiği bu geçiş dönemi, önemli fiyat hareketleri yaratır.
+
+    **Türkiye saatiyle:** 11:00 – 14:00
+  </Tab>
+  <Tab title="Asya Saatleri (Düşük Aktivite)">
+    **00:00 – 06:00 UTC**
+
+    Asya seansinde BTC ve ETH işlem hacmi görece düşüktür. Sinyaller daha az güvenilir olabilir, spread'ler genişleyebilir. Scalping için önerilmez; bu saatlerde grafik başında beklemek yerine uyun.
+
+    **Türkiye saatiyle:** 03:00 – 09:00
+  </Tab>
+</Tabs>
+
+---
+
+## Risk Yönetimi
+
+### İşlem Başına Maksimum Risk
+
+Her scalp işleminde toplam sermayenizin **en fazla %0.5'ini** riske atın. Bu, standart pozisyon ticaretiyle kıyaslandığında daha düşük bir orandır; bunun nedeni scalping'de işlem frekansının daha yüksek olmasıdır.
+
+> Örnek: 2.000 USDT sermayeniz varsa → Tek scalp işleminde maksimum **10 USDT** risk.
+
+### Seans Başına Maksimum İşlem Sayısı
+
+Tek bir seansta **en fazla 5 scalp** işlemi açın. Bu kural şu amaçlara hizmet eder:
+- Aşırı işlem (overtrading) disiplini sağlar.
+- Yorgunlukla gelen hatalı kararları önler.
+- Sizi yalnızca en kaliteli kurulumları aramaya zorlar.
+
+### Günlük Zarar Limiti
+
+Toplam sermayenizin **%2'sini** tek bir günde kaybederseniz o gün için işlemi durdurun. Bilgisayarı kapatın, grafik izlemeyi bırakın. Kayıpları telafi etmek amacıyla daha agresif pozisyonlar açmak — "intikam ticareti" — scalper'ların hesabını en hızlı sıfırlayan davranıştır.
+
+---
+
+## Psikoloji: Scalping'in Zihinsel Tarafı
+
+<Accordion title="Hızlı Kazanç Beklentisini Yönetin">
+Scalping, her işlemde büyük kazanç sağlamaz. Hedef, küçük ama tutarlı kazançlar biriktirmektir. Tek bir işlemden büyük kâr beklentisi sizi riski artırmaya iter; bu da disiplinsiz girişlere ve büyük kayıplara yol açar. %0.4'lük bir kazanç küçük görünebilir, ama günde 5 kez başarıyla tekrarlandığında ciddi bir getirir sunar.
+</Accordion>
+
+<Accordion title="Kaybeden İşlemi Hemen Telafi Etmeye Çalışmayın">
+Stop loss tetiklendikten hemen sonra "geri almak" için yeni bir işlem açmak — özellikle kurallarınız dışında — "intikam ticareti" olarak bilinir ve neredeyse her zaman ikinci bir kayıpla sonuçlanır. Kaybeden işlemden sonra en az 15 dakika bekleyin, sakinleşin ve bir sonraki kurulumu soğukkanlılıkla değerlendirin.
+</Accordion>
+
+<Accordion title="Kazanç Serisinde Aşırı Güven Tuzağı">
+Birkaç başarılı işlem ardından "her şeye gireyim" hissi doğar. Bu en tehlikeli andır. Kazanç serisi sizi daha iyi bir trader yapmaz; yalnızca şansın döngüsel yapısını gösterir. Pozisyon büyüklüğünüzü ve risk kurallarınızı kazanç serisinde de koruyun.
+</Accordion>
+
+<Accordion title="Fomo (Fırsatı Kaçırma Korkusu) ile Başa Çıkma">
+Grafikleri izlerken büyük bir hareketin başladığını görüp sinyalsiz giriş yapmak, FOMO'nun bir ürünüdür. Sinyalsiz veya kural dışı girişler sisteminizin dışındadır ve uzun vadede zarar verir. Kaçırdığınız bir işlem, bir kayıptan çok daha az acı verir. Bir sonraki kurulumu bekleyin.
+</Accordion>
+
+<Accordion title="Fiziksel ve Zihinsel Yorgunluk">
+Scalping konsantrasyon isteyen bir faaliyettir. Yorgun, uykusuz veya stresli olduğunuzda hata yapma ihtimaliniz katlanır. Grafik başında maksimum 2–3 saatte bir 15 dakika mola verin. Yorgunluk hissediyorsanız oturumu kapatın; piyasa yarın da açık olacak.
+</Accordion>
+
+---
+
+## Hızlı Başvuru: Scalping Kuralları
+
+| Kural | Değer |
+|---|---|
+| **İşlem başına max. risk** | %0.5 |
+| **Seans başına max. işlem** | 5 |
+| **Hedef kâr aralığı** | %0.3 – %0.8 |
+| **Stop loss aralığı** | %0.2 – %0.5 |
+| **En iyi saatler (UTC)** | 14:00 – 17:00 |
+| **Günlük zarar limiti** | %2 |
+| **Geceye pozisyon** | Asla |
+| **Trende karşı giriş** | Yasak |

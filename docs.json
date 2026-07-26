@@ -1,38 +1,13 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
-  "name": "Mintlify Starter Kit",
+  "theme": "maple",
+  "name": "KripNet",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#ef7025",
+    "light": "#eec9bc",
+    "dark": "#4fa1ab"
   },
   "favicon": "/favicon.svg",
-  "navigation": {
-    "pages": [
-      {
-        "group": "Getting Started",
-        "pages": [
-          "index",
-          "quickstart"
-        ]
-      }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
-  },
   "logo": {
     "light": "/logo/light.svg",
     "dark": "/logo/dark.svg"
@@ -40,33 +15,123 @@
   "navbar": {
     "links": [
       {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
+        "label": "İletişim",
+        "href": "/destek/iletisim"
       }
     ],
     "primary": {
       "type": "button",
-      "label": "Dashboard",
-      "href": "https://app.mintlify.com"
+      "label": "Başla",
+      "href": "/baslangic/nedir"
     }
   },
-  "contextual": {
-    "options": [
-      "copy",
-      "view",
-      "chatgpt",
-      "claude",
-      "perplexity",
-      "mcp",
-      "cursor",
-      "vscode"
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Başlarken",
+        "groups": [
+          {
+            "group": "Giriş",
+            "pages": [
+              "baslangic/nedir",
+              "baslangic/hesap-olusturma",
+              "baslangic/lisans-satin-alma"
+            ]
+          },
+          {
+            "group": "Kurulum",
+            "pages": [
+              "baslangic/tradingview-kurulumu",
+              "baslangic/aktivasyon"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "İndikatörler",
+        "groups": [
+          {
+            "group": "İndikatörler",
+            "pages": [
+              "indikatorler/scalpking-pro",
+              "indikatorler/smart-money",
+              "indikatorler/trend-engine",
+              "indikatorler/risk-yonetimi",
+              "indikatorler/dashboard"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Özellikler",
+        "groups": [
+          {
+            "group": "Sinyal & Analiz",
+            "pages": [
+              "ozellikler/al-sat-sinyalleri",
+              "ozellikler/atr-stop-loss",
+              "ozellikler/tp1-tp2-tp3",
+              "ozellikler/rsi-divergence",
+              "ozellikler/market-structure"
+            ]
+          },
+          {
+            "group": "Smart Money",
+            "pages": [
+              "ozellikler/order-block",
+              "ozellikler/fair-value-gap",
+              "ozellikler/destek-direnc"
+            ]
+          },
+          {
+            "group": "Alarm & Otomasyon",
+            "pages": [
+              "ozellikler/alarm-sistemi",
+              "ozellikler/webhook"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Eğitimler",
+        "groups": [
+          {
+            "group": "Başlangıç",
+            "pages": [
+              "egitimler/yeni-baslayanlar",
+              "egitimler/btc-ornegi",
+              "egitimler/eth-ornegi"
+            ]
+          },
+          {
+            "group": "Strateji",
+            "pages": [
+              "egitimler/scalping",
+              "egitimler/day-trading"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Destek",
+        "groups": [
+          {
+            "group": "Yardım",
+            "pages": [
+              "destek/sss",
+              "destek/terimler-sozlugu",
+              "destek/degisiklik-gecmisi",
+              "destek/iletisim"
+            ]
+          }
+        ]
+      }
     ]
   },
   "footer": {
     "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
+      "x": "https://x.com/kripnet",
+      "telegram": "https://t.me/kripnet"
     }
   }
 }

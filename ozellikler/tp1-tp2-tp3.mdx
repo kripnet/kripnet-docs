@@ -1,0 +1,90 @@
+---
+title: "TP1 TP2 TP3: Kademeli Kâr Alma Seviyeleri"
+sidebarTitle: "TP1 TP2 TP3"
+description: "KripNet'in üç kademeli kâr alma sistemi ile pozisyonunuzu akıllıca yönetin, karı güvenceye alın ve trendin tamamından faydalanın."
+---
+
+Bir pozisyon açtıktan sonra en zorlu karar, kârı ne zaman ve nasıl alacağınızdır. Tek bir hedefte tüm pozisyonu kapatmak, ya erken çıkarak büyük hareketi kaçırmanıza ya da hedefi beklerken geri dönüşe kurban gitmenize neden olabilir. KripNet'in TP1–TP2–TP3 sistemi bu ikilemin üstesinden gelmek için tasarlanmıştır: pozisyonunuzu üç farklı seviyede kademeli olarak kapatarak hem erken kâr güvencesi hem de uzun vadeli kazanç potansiyeli aynı anda elde edersiniz.
+
+## Üç Seviyeli Kâr Alma Sistemi
+
+Her kâr alma seviyesi, farklı bir risk/ödül dengesini ve pozisyon boyutunu temsil eder. Üç seviyenin birlikte kullanılması, hem kâr kilitlemeyi hem de trendin uzun sürmesi durumunda maksimum getiriyi mümkün kılar.
+
+<CardGroup cols={3}>
+  <Card title="TP1 — Hızlı Kâr" icon="1">
+    **Pozisyon: %25–30**
+
+    **Risk/Ödül: 1:1**
+
+    İlk ve en yakın hedef. Girişten kısa süre sonra ulaşması beklenir. TP1 tetiklendiğinde işlemin "risk-free" bölgesine girdiğini kabul edebilirsiniz. Kısmen nakit alarak psikolojik baskıyı azaltır.
+  </Card>
+  <Card title="TP2 — Ana Hedef" icon="2">
+    **Pozisyon: %50**
+
+    **Risk/Ödül: 1:2**
+
+    Temel direnç seviyesi veya Fibonacci geri çekilme noktasına dayanan ana kâr hedefi. Pozisyonun yarısı burada kapatılır. Çoğu başarılı işlemin nihai çıkış noktasıdır.
+  </Card>
+  <Card title="TP3 — Uzatılmış Hedef" icon="3">
+    **Pozisyon: %20–25**
+
+    **Risk/Ödül: 1:3+**
+
+    Güçlü trendlerde maksimum getiri için ayrılan dilim. Sadece trendi destekleyen güçlü momentum ve hacim koşullarında TP3'e kadar beklenmesi önerilir.
+  </Card>
+</CardGroup>
+
+## Risk/Ödül Oranları Detaylı
+
+| Seviye | Pozisyon Yüzdesi | R/R Oranı | Açıklama |
+|---|---|---|---|
+| Stop Loss | — | −1R | Maksimum kabul edilebilir kayıp |
+| TP1 | %25–30 | +1R | Stop mesafesi kadar kâr |
+| TP2 | %50 | +2R | Stop mesafesinin iki katı kâr |
+| TP3 | %20–25 | +3R veya üzeri | Stop mesafesinin üç katı veya fazlası |
+
+> **Örnek:** BTC/USDT'de $50.000'dan giriş yaptınız ve stop loss'u $49.000'a koydunuz. Bu durumda 1R = $1.000'dır. TP1 = $51.000, TP2 = $52.000, TP3 = $53.000+ olarak hesaplanır.
+
+## TradingView Üzerinde TP Seviyelerini Nasıl Kurarsınız?
+
+<Steps>
+  <Step title="KripNet Göstergesini Açın">
+    TradingView grafiğinizde KripNet göstergesinin aktif olduğundan emin olun. Gösterge panelinde **TP Seviyeleri** bölümünü bulun ve etkinleştirin.
+  </Step>
+  <Step title="Giriş Fiyatı ve Stop Loss'u Girin">
+    Gösterge ayarlarından giriş fiyatınızı ve stop loss seviyenizi girin. KripNet bu iki değer arasındaki mesafeyi (1R) temel alarak TP1, TP2 ve TP3 seviyelerini otomatik olarak hesaplar.
+  </Step>
+  <Step title="Pozisyon Yüzdelerini Özelleştirin">
+    Varsayılan değerler TP1 için %30, TP2 için %50, TP3 için %20'dir. Bu oranları kendi risk profilinize göre gösterge ayarlarından değiştirebilirsiniz.
+  </Step>
+  <Step title="TP Çizgilerini Grafik Üzerinde İnceleyin">
+    KripNet, üç TP seviyesini grafik üzerinde **yeşil yatay çizgiler** olarak işaretler. Her çizginin yanında fiyat etiketi, R/R oranı ve kapatılacak pozisyon yüzdesi görüntülenir.
+  </Step>
+  <Step title="TradingView Alarmı Kurun">
+    Her TP seviyesi için TradingView alarm sistemi üzerinden fiyat alarmı oluşturun. Bu sayede grafik başında beklemek zorunda kalmadan TP seviyelerine ulaşıldığında anında bildirim alırsınız.
+  </Step>
+</Steps>
+
+## Senaryo Bazlı Yönetim Stratejileri
+
+<Accordion title="Güçlü Trend Senaryosu">
+  Fiyat güçlü bir ivmeyle yükseliyorsa ve hacim artışı devam ediyorsa, TP3 seviyesini yukarı revize etmeyi düşünün. TP1 ve TP2 kısmi çıkışlar yaptıktan sonra kalan pozisyon için trailing stop kullanmak, trendin tamamından faydalanmanızı sağlar.
+</Accordion>
+
+<Accordion title="Zayıf Momentum Senaryosu">
+  Fiyat TP1'e ulaştıktan sonra momentum zayıflıyorsa (hacim düşüyor, RSI aşırı alım bölgesine yaklaşıyor), TP2'yi beklemek yerine TP1 ile TP2 arasında kalan pozisyonun büyük bölümünü kapatmak daha temkinli bir yaklaşımdır.
+</Accordion>
+
+<Accordion title="Konsolidasyon Senaryosu">
+  Fiyat TP1'e ulaşmadan direnç bölgesinde yatay hareket ediyorsa, stop loss'u giriş seviyesine çekip pozisyonun bir bölümünü kapatmak işlemi risk-free hale getirir. Bu şekilde piyasaya daha fazla zaman tanıyabilirsiniz.
+</Accordion>
+
+---
+
+<Tip>
+  TP1 tetiklendiğinde stop loss'unuzu hemen **giriş fiyatına** (breakeven) taşıyın. Bu hamle, işlemi tamamen risksiz hale getirir: en kötü senaryoda bile TP1 kârıyla çıkış yapmış olursunuz ve geri kalan pozisyon için hiçbir şey kaybetmezsiniz.
+</Tip>
+
+<Note>
+  TP seviyeleri sabit değerler değildir; piyasa yapısına, destek/direnç seviyelerine ve trend gücüne göre her işlemde farklılık gösterebilir. KripNet hesaplanan seviyeleri bir başlangıç noktası olarak sunar; kendi analizinizle bu seviyeleri ince ayar yapmanız işlem kalitesini artıracaktır.
+</Note>

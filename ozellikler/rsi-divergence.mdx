@@ -1,0 +1,117 @@
+---
+title: "RSI Divergence ile Trend Dönüşlerini Önceden Tespit Edin"
+sidebarTitle: "RSI Divergence"
+description: "KripNet'in otomatik RSI uyumsuzluk tespiti ile fiyat dönüşlerini erkenden fark edin ve trend değişimlerine hazırlıklı olun."
+---
+
+Trend dönüşlerini fiyat hareketi henüz açıkça sinyal vermeden önce tespit etmek, pek çok trader'ın peşinde olduğu bir beceridir. RSI Divergence (RSI Uyumsuzluğu), fiyat grafiği ile RSI göstergesi arasındaki yön farklılığını analiz ederek bu tespiti mümkün kılar. KripNet, bu uyumsuzlukları grafik üzerinde otomatik olarak işaretleyerek sizi hem olası dönüş noktalarına hem de trend devamı sinyallerine karşı uyarır. Göstergeler arasındaki bu diyaloğu okumayı öğrendikten sonra fiyatın nereye gidebileceğini çok daha güçlü bir perspektifle değerlendirirsiniz.
+
+## RSI Uyumsuzluğu Nedir?
+
+RSI (Relative Strength Index — Göreceli Güç Endeksi), fiyatın ne kadar hızlı değiştiğini ölçer. Fiyat yeni bir zirve veya dip yaparken RSI bunun aksine bir yön izliyorsa, bu uyumsuzluk momentum kaybını işaret eder. Piyasa bir yönde ilerlemeye devam ederken içeriden gücü tükenmeye başlamaktadır.
+
+## Uyumsuzluk Türleri
+
+<Tabs>
+  <Tab title="Yükseliş Uyumsuzluğu (Bullish)">
+    ### Klasik Yükseliş Uyumsuzluğu
+
+    Fiyat **daha düşük bir dip** yaparken RSI **daha yüksek bir dip** yapıyorsa, klasik yükseliş uyumsuzluğu oluşmuştur. Bu, düşüş momentumunun zayıfladığını ve fiyatın yukarı dönebileceğini gösterir.
+
+    ```
+    Fiyat:  Düşük Dip  →  Daha Düşük Dip   (↓)
+    RSI:    Düşük Dip  →  Daha Yüksek Dip  (↑)
+    Sonuç:  Potansiyel yukarı dönüş sinyali
+    ```
+
+    **Örnek Senaryo:**
+    BTC, $42.000'dan $40.000'a düşerken RSI 32'den 38'e çıkıyorsa — fiyat yeni dip yapmış olmasına rağmen RSI daha güçlü — bu durum satış baskısının zayıfladığını ve alıcıların devreye girebileceğini işaret eder.
+
+    **KripNet Gösterimi:** Grafik üzerinde iki dip noktasını birleştiren **yeşil eğik çizgi** ve "Bullish Div" etiketi.
+  </Tab>
+  <Tab title="Düşüş Uyumsuzluğu (Bearish)">
+    ### Klasik Düşüş Uyumsuzluğu
+
+    Fiyat **daha yüksek bir zirve** yaparken RSI **daha düşük bir zirve** yapıyorsa, klasik düşüş uyumsuzluğu oluşmuştur. Bu, yükseliş momentumunun tükendiğini ve fiyatın aşağı dönebileceğini gösterir.
+
+    ```
+    Fiyat:  Yüksek Zirve  →  Daha Yüksek Zirve  (↑)
+    RSI:    Yüksek Zirve  →  Daha Düşük Zirve   (↓)
+    Sonuç:  Potansiyel aşağı dönüş sinyali
+    ```
+
+    **Örnek Senaryo:**
+    BTC, $52.000'dan $55.000'a yükselirken RSI 72'den 65'e düşüyorsa — fiyat yeni zirve yapmış olmasına rağmen RSI daha zayıf — bu durum alım baskısının azaldığını ve satıcıların devreye girebileceğini işaret eder.
+
+    **KripNet Gösterimi:** Grafik üzerinde iki zirve noktasını birleştiren **kırmızı eğik çizgi** ve "Bearish Div" etiketi.
+  </Tab>
+  <Tab title="Gizli Uyumsuzluk (Hidden)">
+    ### Gizli Yükseliş Uyumsuzluğu
+
+    Fiyat **daha yüksek bir dip** yaparken RSI **daha düşük bir dip** yapıyorsa, bu gizli yükseliş uyumsuzluğudur. Trend devam sinyalidir — yükselen trend içindeki geri çekilmenin sona erdiğini ve trendin süreceğini gösterir.
+
+    ```
+    Fiyat:  Düşük Dip  →  Daha Yüksek Dip   (↑)
+    RSI:    Düşük Dip  →  Daha Düşük Dip    (↓)
+    Sonuç:  Yükselen trend devam sinyali
+    ```
+
+    ### Gizli Düşüş Uyumsuzluğu
+
+    Fiyat **daha düşük bir zirve** yaparken RSI **daha yüksek bir zirve** yapıyorsa, bu gizli düşüş uyumsuzluğudur. Düşen trend içindeki yükselişin sona erdiğini ve trendin aşağı devam edeceğini gösterir.
+
+    ```
+    Fiyat:  Yüksek Zirve  →  Daha Düşük Zirve   (↓)
+    RSI:    Yüksek Zirve  →  Daha Yüksek Zirve  (↑)
+    Sonuç:  Düşen trend devam sinyali
+    ```
+
+    **KripNet Gösterimi:** Gizli uyumsuzluklar, klasik uyumsuzluklardan farklı olarak **kesik çizgi** ile işaretlenir ve "Hidden Div" etiketi gösterilir.
+  </Tab>
+</Tabs>
+
+## KripNet Otomatik Tespit Sistemi
+
+KripNet, her mumun kapanışında tüm uyumsuzluk türlerini otomatik olarak tarar ve grafik üzerinde anlık olarak işaretler. Eğik çizgiler hem fiyat grafiğinde hem de RSI panelinde eş zamanlı çizildiğinden uyumsuzluğu tek bakışta görebilirsiniz.
+
+<CardGroup cols={2}>
+  <Card title="Fiyat Grafiği İşaretleri" icon="chart-line">
+    Uyumsuzluk oluştuğunda ilgili iki mum yüksek/düşük noktasının üzerine daire işareti konulur ve bu noktalar eğik bir çizgiyle birleştirilir. Üzerine geldiğinizde uyumsuzluk türü ve güç skoru görünür.
+  </Card>
+  <Card title="RSI Paneli İşaretleri" icon="chart-bar">
+    RSI alt panelinde de aynı noktalar ve birleştirici çizgi gösterilir. Bu paralel görünüm, fiyat ile RSI arasındaki yön farkını görsel olarak çok daha kolay ayırt etmenizi sağlar.
+  </Card>
+</CardGroup>
+
+## Gösterge Ayarları
+
+| Parametre | Varsayılan | Açıklama |
+|---|---|---|
+| RSI Periyodu | 14 | RSI hesaplamasında kullanılan mum sayısı. Düşük değerler daha hassas, yüksek değerler daha stabil sonuçlar verir. |
+| Uyumsuzluk Hassasiyeti | Orta | Düşük: yalnızca belirgin uyumsuzluklar. Yüksek: küçük farklılıklar da işaretlenir. |
+| Geriye Bakış Periyodu | 5 | Zirve/dip noktaları aranırken kaç mum geriye bakılacağını belirler. |
+| Gizli Uyumsuzluk | Açık | Gizli uyumsuzlukların gösterilip gösterilmeyeceğini kontrol eder. |
+| Minimum RSI Farkı | 3 | İki RSI değeri arasında uyumsuzluk sayılabilmesi için gereken minimum puan farkı. |
+
+## Uyumsuzluk Sinyalini Teyitleme
+
+<Steps>
+  <Step title="Fiyat Yapısını Kontrol Edin">
+    Uyumsuzluk sinyali aldığınızda, fiyatın destek/direnç bölgesinde olup olmadığını kontrol edin. Güçlü bir destek bölgesindeki yükseliş uyumsuzluğu çok daha güvenilirdir.
+  </Step>
+  <Step title="Hacim Analizi Yapın">
+    Uyumsuzluğun oluştuğu mum veya mum grubundaki hacim artışına bakın. Düşen fiyata eşlik eden azalan hacim, satışların zayıfladığını teyit eder.
+  </Step>
+  <Step title="Dönüş Mumunu Bekleyin">
+    Uyumsuzluk oluştuktan sonra hemen pozisyon açmak yerine, dönüşü teyit eden bir mum (engulfing, pin bar, hammer gibi formasyonlar) oluşmasını bekleyin.
+  </Step>
+  <Step title="Üst Zaman Dilimiyle Karşılaştırın">
+    Tespit edilen uyumsuzluğun, üst zaman dilimindeki genel trend yönüyle uyumlu olduğunu doğrulayın. Trend yönünde oluşan uyumsuzluklar (gizli divergence) çok daha güvenilir sinyaller üretir.
+  </Step>
+</Steps>
+
+---
+
+<Warning>
+  RSI Uyumsuzluğu **erken** bir sinyaldir; uyumsuzluk oluştuktan sonra fiyat aynı yönde harekete devam edebilir. Bu sinyal tek başına yeterli değildir; mutlaka fiyat yapısı teyidi, hacim analizi veya bir dönüş formasyonu ile birlikte değerlendirin. Doğrulama gelmeden pozisyon açmak erken girişlere ve gereksiz kayıplara yol açabilir.
+</Warning>

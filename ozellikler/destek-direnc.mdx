@@ -1,0 +1,94 @@
+---
+title: "Otomatik Destek & Direnç Seviyeleri ile Piyasa Analizi"
+sidebarTitle: "Destek & Direnç"
+description: "Swing yüksek/düşüklerden yuvarlak sayılara kadar kritik seviyeleri otomatik tespit edin, güç skorlarıyla önceliklendirin."
+---
+
+Destek ve direnç, fiyatın geçmişte defalarca tepki verdiği yatay fiyat bölgelerini tanımlar: destek seviyeleri fiyatın altında konumlanarak aşağı hareketi yavaşlatır ya da durdururken, direnç seviyeleri fiyatın üzerinde bulunarak yukarı hareketi frenler. Manuel olarak bu seviyeleri çizmek hem zaman alıcıdır hem de gözden kaçan kritik bölgeler nedeniyle işlem hatalarına yol açabilir. KripNet, swing yükseklerinden yuvarlak sayılara, önceki gün/hafta/ay kapanışlarına kadar piyasanın her katmanındaki önemli seviyeleri otomatik tespit eder, güç skoru ile sıralar ve sizi anlık olarak bilgilendirir.
+
+## Otomatik Tespit Yöntemi
+
+KripNet'in destek & direnç motoru, aşağıdaki kaynaklardan beslenerek kapsamlı bir seviye haritası oluşturur:
+
+<CardGroup cols={2}>
+  <Card title="Swing Yüksek / Düşükler" icon="wave-square">
+    Belirli bir geriye dönük periyotta oluşan yerel tepe ve dip noktaları. Fiyatın birden fazla kez test ettiği swing seviyeleri otomatik olarak işaretlenir.
+  </Card>
+  <Card title="Yuvarlak Sayılar" icon="circle-dot">
+    $50.000, $100.000 gibi psikolojik eşikler. Bu seviyeler perakende ve kurumsal yatırımcıların dikkatini doğal olarak çeker; işlem emirlerinin yoğunlaştığı noktalardır.
+  </Card>
+  <Card title="Önceki Dönem Seviyeleri" icon="calendar">
+    Önceki günün, haftanın ve ayın yüksek, düşük ve kapanış fiyatları. Profesyonel traderlar bu seviyelere yoğun ilgi gösterir; kırılma ya da tepki olasılığı yüksektir.
+  </Card>
+  <Card title="Yapısal Bölgeler" icon="layer-group">
+    Birden fazla swing noktasının yakın fiyat aralığında kümelendiği yoğunluk bölgeleri. Bu çakışmalar tekli seviyelere kıyasla çok daha güçlüdür.
+  </Card>
+</CardGroup>
+
+## Dinamik ve Statik Seviyeler
+
+<Tabs>
+  <Tab title="Statik Seviyeler">
+    Belirli bir fiyat noktasında sabit kalan yatay çizgiler. Swing yüksekleri, swing düşükleri ve önceki dönem kapanışları bu kategoriye girer. Fiyat bu seviyelere yaklaştığında net bir eylem planı hazırlamak kolaylaşır çünkü seviyenin konumu değişmez.
+  </Tab>
+  <Tab title="Dinamik Seviyeler">
+    Zaman içinde fiyata göre güncellenen seviyeler. KripNet'in önceki dönem (dün, geçen hafta, geçen ay) seviyeleri her yeni periyot başında otomatik olarak güncellenir. Bu sayede piyasanın değişen yapısına uyum sağlanır.
+  </Tab>
+</Tabs>
+
+## Güç Skorlaması
+
+Her tespit edilen seviyeye KripNet tarafından bir **güç skoru** (1–5 yıldız arası) atanır. Bu skor hesaplanırken şu faktörler göz önüne alınır:
+
+- **Dokunuş sayısı:** Fiyatın o seviyeyi kaç kez test ettiği. Daha fazla dokunuş, daha güçlü bir seviyeye işaret eder.
+- **Son dokunuşun yaşı:** Yakın zamanda test edilen seviyeler daha güncel ve güvenilirdir.
+- **Tepki büyüklüğü:** Seviyeden dönen fiyatın ne kadar güçlü bir hareket ürettiği.
+- **Çakışma:** Birden fazla kaynak (swing + yuvarlak sayı gibi) aynı fiyat noktasında buluşuyorsa güç skoru artar.
+
+Seviyenin etiketinde yıldız simgesiyle gösterilen güç skoru, hangi seviyeye öncelik vereceğinizi hızla anlamanızı sağlar.
+
+## Nasıl İşlem Yapılır?
+
+<Steps>
+  <Step title="Üst Zaman Dilimi Haritasını Çıkarın">
+    Günlük veya 4 saatlik grafikte güçlü destek ve direnç seviyelerini belirleyin. Bunlar işlemin büyük çerçevesini oluşturur.
+  </Step>
+  <Step title="Fiyatın Seviyeye Yaklaşmasını Bekleyin">
+    Fiyat belirlediğiniz destek bölgesine yöneldiğinde beklemeye geçin. Desteğe dokunmadan önce pozisyon açmaktan kaçının; erken giriş stop-loss'un tetiklenmesine yol açabilir.
+  </Step>
+  <Step title="Tepki Onayı Alın">
+    Fiyat destek seviyesine dokunduğunda küçük zaman diliminde (15 dakika veya 1 saat) bir ters yönlü mum formasyonu bekleyin. Onay olmadan giriş yapmayın.
+  </Step>
+  <Step title="Pozisyon Açın ve SL Koyun">
+    Alım işlemi için stop-loss'u destek seviyesinin belirgin biçimde altına yerleştirin. Satım işlemi için stop-loss'u direnç seviyesinin belirgin biçimde üstüne koyun. "Belirgin biçimde" derken mumun gölgesini de kapsayacak bir tampon bırakmanızı kastediyoruz.
+  </Step>
+  <Step title="Hedef Olarak Karşı Seviyeyi Kullanın">
+    Take-profit için bir sonraki güçlü direnç (alım için) ya da bir sonraki güçlü destek (satım için) seviyesini hedefleyin. Risk/ödül oranının en az 1:2 olduğundan emin olun.
+  </Step>
+</Steps>
+
+<Tip>
+$50.000, $30.000 veya $100.000 gibi **yuvarlak sayılar** güçlü psikolojik seviyeleri temsil eder. Perakende yatırımcıların büyük çoğunluğu alım ve satım emirlerini bu rakamlara yerleştirir; bu da söz konusu seviyelerde yüksek likidite ve güçlü fiyat tepkisi anlamına gelir. KripNet bu seviyeleri otomatik olarak tespit eder ve güç skoruna ekler; ancak siz de büyük yuvarlak sayılara her zaman ekstra dikkat gösterin.
+</Tip>
+
+## Ayarlar
+
+<Accordion title="Lookback Period (Geriye Dönük Periyot)">
+Göstergenin kaç mum geriye giderek swing yüksek ve düşüklerini arayacağını belirler. Yüksek değerler (örn. 200–500) uzun vadeli güçlü seviyeleri yakalar; düşük değerler (örn. 20–50) kısa vadeli güncel seviyelere odaklanır. Swing tespitindeki hassasiyeti de bu parametre etkiler.
+</Accordion>
+
+<Accordion title="Minimum Touches (Minimum Dokunuş Sayısı)">
+Bir seviyenin grafikte gösterilmesi için en az kaç kez test edilmesi gerektiğini belirler. Varsayılan değer **2**'dir. Bu değeri artırdığınızda yalnızca tekrar tekrar kanıtlanmış güçlü seviyeler görünür; azalttığınızda henüz çok dokunuş almamış ancak potansiyel olarak önemli seviyeler de dahil edilir.
+</Accordion>
+
+<Accordion title="Show Labels (Etiketleri Göster)">
+Her seviyenin yanında güç skoru, kaynak türü ve fiyat değerini gösteren etiketi etkinleştirir veya devre dışı bırakır. Grafik kalabalıklaşıyorsa yalnızca yüksek güç skorlu seviyelerin etiketini açık tutabilirsiniz.
+</Accordion>
+
+<Accordion title="Level Types (Seviye Türleri)">
+Hangi seviye kaynaklarının aktif olacağını tek tek seçebilirsiniz: Swing seviyeleri, yuvarlak sayılar, önceki günün seviyeleri, önceki haftanın seviyeleri, önceki ayın seviyeleri. Kullandığınız stratejiye göre yalnızca ihtiyaç duyduğunuz kaynak türlerini etkinleştirerek grafik yoğunluğunu yönetin.
+</Accordion>
+
+<Accordion title="Renk ve Stil">
+Destek seviyeleri için yeşil, direnç seviyeleri için kırmızı varsayılan renk şemasıdır. Çizgi kalınlığı (1–3 piksel), çizgi stili (düz, kesik, noktalı) ve etiket boyutunu da ihtiyacınıza göre özelleştirebilirsiniz.
+</Accordion>

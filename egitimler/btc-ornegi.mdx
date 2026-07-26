@@ -1,0 +1,144 @@
+---
+title: "BTC/USDT Üzerinde KripNet Sinyal Örneği ve Analizi"
+sidebarTitle: "BTC Örneği"
+description: "4 saatlik BTC/USDT grafiğinde KripNet araçlarını kullanarak gerçekçi bir işlemin adım adım analizi ve yönetimi."
+---
+
+<Note>
+Bu sayfa yalnızca **eğitim amaçlıdır** ve finansal tavsiye niteliği taşımaz. Geçmişteki sinyal performansı gelecekteki sonuçları garanti etmez. Tüm işlem kararlarınızı kendi araştırmanız ve risk toleransınız doğrultusunda alın.
+</Note>
+
+Aşağıdaki senaryo, KripNet'in farklı bileşenlerinin bir arada nasıl kullanıldığını göstermek amacıyla hazırlanmış gerçekçi bir örnek analizi temsil etmektedir. Bu tür bir analizi kendi grafiklerinizde tekrarladığınızda hangi adımları izleyeceğinizi, hangi soruları soracağınızı ve pozisyonu nasıl yöneteceğinizi somut biçimde göreceksiniz. Her adımı dikkatle inceleyerek kendi işlem planınıza uyarlayın.
+
+---
+
+## Senaryo Özeti
+
+| Parametre | Değer |
+|---|---|
+| **Parite** | BTC/USDT |
+| **Zaman Dilimi** | 4 Saatlik (4H) |
+| **Piyasa Yapısı** | Yükseliş Trendi |
+| **Giriş Fiyatı** | 42.200 USDT |
+| **Stop Loss** | 41.400 USDT |
+| **TP1** | 43.500 USDT |
+| **TP2** | 45.000 USDT |
+| **TP3** | 48.000 USDT |
+
+---
+
+## Analiz Süreci
+
+<Steps>
+  <Step title="Trend Engine ile Ana Trendi Belirleyin">
+    İlk yapmanız gereken şey, Trend Engine göstergesinin size ne söylediğini okumaktır.
+
+    Bu senaryoda 4H grafikte Trend Engine **yeşil** renk göstermektedir. Bu, hâkim trendin yükseliş yönünde olduğuna işaret eder. Trend Engine yeşilken yalnızca alım (long) sinyallerini değerlendirmeniz gerektiğini unutmayın; satım sinyallerini bu aşamada filtrelemeniz başarı oranınızı önemli ölçüde artırır.
+
+    **Kontrol:** ✅ Trend yukarı → Alım sinyalleri geçerli.
+  </Step>
+
+  <Step title="Smart Money ile Kurumsal Bölgeyi Tespit Edin">
+    Trend doğrulandıktan sonra Smart Money katmanına bakın ve fiyatın şu an nerede olduğunu değerlendirin.
+
+    Smart Money göstergesi, **42.000 USDT** civarında güçlü bir **Yükseliş Order Block (Bullish OB)** işaretlemiştir. Bu bölge, geçmişte kurumsal alıcıların yoğun olarak devreye girdiği ve fiyatı yukarı taşıdığı bir bölgedir. Fiyatın bu bölgeye geri çekilmesi (pullback) bir alım fırsatı yaratabilir.
+
+    Ayrıca bu OB'nin hemen altında bir **Fair Value Gap (FVG)** bulunmaktadır. Fiyatın bu iki bölgeyi test etmesi, kurumsal alıcıların yeniden devreye girebileceğine dair güçlü bir sinyal sunar.
+
+    **Kontrol:** ✅ 42.000 USD'de Yükseliş OB mevcut → Potansiyel giriş bölgesi belirlendi.
+  </Step>
+
+  <Step title="Fiyatın OB'ye Geri Çekilmesini Bekleyin">
+    Analiz tamamlandıktan sonra aceleci davranmayın. Fiyatın belirlediğiniz Order Block bölgesine geri çekilmesini sabırla bekleyin.
+
+    Bu senaryoda BTC, önceki yükseliş hareketinin ardından **42.000–42.200 USDT** aralığına çekilmiştir. Bu geri çekilme sağlıklıdır; tüm yükseliş trendlerinde periyodik geri çekilmeler yaşanır ve bu geri çekilmeler daha iyi fiyatlardan pozisyon alma fırsatı sunar.
+
+    Fiyat bu bölgeye ulaştığında Scalpking Pro'nun bir sinyal üretip üretmeyeceğini izleyin. Sinyal olmadan OB'ye salt fiyatın değmesi nedeniyle giriş yapmayın.
+
+    **Kontrol:** ✅ Fiyat OB bölgesine geri çekildi → Scalpking Pro sinyali bekleniyor.
+  </Step>
+
+  <Step title="Scalpking Pro Alım Sinyalini Onaylayın">
+    Fiyat Order Block bölgesine ulaşırken Scalpking Pro **42.200 USDT'de yeşil ok (▲)** sinyali üretmiştir.
+
+    Bu sinyal şu anlama gelir: Gösterge algoritması, trend uyumu, kurumsal destek bölgesi, momentum ve hacim faktörlerini değerlendirerek bu noktada alım için koşulların olgunlaştığını tespit etmiştir.
+
+    Sinyalin oluştuğu mumun kapanışını bekleyin, ardından bir sonraki mumun açılışında işlemi gerçekleştirin. Mum kapanmadan giriş yaparak "erken hareket" tuzağına düşmeyin.
+
+    **Kontrol:** ✅ Scalpking Pro yeşil ok → Tüm koşullar hizalandı, giriş onaylandı.
+  </Step>
+
+  <Step title="Pozisyona Girin ve Seviyeleri Belirleyin">
+    Tüm kontroller olumlu geldi. Şimdi işlemi planlı biçimde açın.
+
+    **Giriş:** 42.200 USDT (sinyal mumunun kapanışından sonra)
+
+    **Stop Loss:** ATR tabanlı hesaplama → **41.400 USDT**
+    - Giriş ile SL arasındaki mesafe: 800 USDT
+    - Bu seviye, olası bir "oyalama" hareketi olan sahte kırılmadan (fakeout) korur.
+
+    **Kâr Alma Seviyeleri:**
+    - **TP1 → 43.500 USDT** (1.300 USDT kâr → R:R = 1:1.6)
+    - **TP2 → 45.000 USDT** (2.800 USDT kâr → R:R = 1:3.5)
+    - **TP3 → 48.000 USDT** (5.800 USDT kâr → R:R = 1:7.25)
+
+    **Pozisyon Yönetimi Planı:**
+    - TP1'de pozisyonun **%40'ını** kapat, stop loss'u maliyete çek.
+    - TP2'de pozisyonun **%40'ını** daha kapat.
+    - Kalan **%20'yi** TP3'e doğru trailing stop ile taşı.
+  </Step>
+</Steps>
+
+---
+
+## Risk/Ödül Hesaplaması
+
+| Hedef | Fiyat | Kâr (USDT) | Risk (USDT) | R:R Oranı |
+|---|---|---|---|---|
+| **Stop Loss** | 41.400 | -800 | 800 | — |
+| **TP1** | 43.500 | +1.300 | 800 | **1:1.6** |
+| **TP2** | 45.000 | +2.800 | 800 | **1:3.5** |
+| **TP3** | 48.000 | +5.800 | 800 | **1:7.25** |
+
+<Tip>
+R:R oranı 1:1.5'in altına düşen işlemleri değerlendirmeyin. Bu senaryoda TP1 bile 1:1.6 oranı sunmaktadır ve bu, minimum kabul edilebilir eşiğin üzerindedir. İşleminizi açmadan önce bu hesaplamayı her zaman yapın.
+</Tip>
+
+---
+
+## İşlemin Sonucu
+
+Bu senaryoda BTC, pozisyon açıldıktan sonra beklenen yükseliş hareketini gerçekleştirmiştir.
+
+<Steps>
+  <Step title="TP1 Hedefi Karşılandı (43.500 USDT)">
+    BTC kısa süre içinde 43.500 USDT seviyesine ulaştı. Bu noktada pozisyonun **%40'ı** kapatıldı ve kâr güvence altına alındı. Stop loss **maliyet fiyatına (42.200)** çekildi — artık bu işlemde zarar etme riski ortadan kalktı.
+  </Step>
+  <Step title="TP2 Hedefi Karşılandı (45.000 USDT)">
+    Yükseliş devam etti ve BTC 45.000 USDT'ye ulaştı. Pozisyonun **%40'ı** daha kapatıldı. İşlem bu noktada toplam açık pozisyonun %80'i kapatılmış olarak önemli bir başarıya ulaştı.
+  </Step>
+  <Step title="Kalan Pozisyon TP3'e Taşındı (Trailing Stop)">
+    Geriye kalan **%20'lik pozisyon**, TP3 hedefi olan 48.000 USDT'ye yönelik bir trailing stop (kayan zarar durdur) ile takip edilmeye başlandı. Fiyat yukarı hareket ettikçe stop loss da aşağıdan yukarı doğru güncellendi; böylece mevcut kârın büyük bölümü koruma altına alındı.
+
+    Fiyat 48.000 USDT'ye ulaştığında son dilim de kapatıldı ve işlem başarıyla tamamlandı.
+  </Step>
+</Steps>
+
+---
+
+## Öğrenilen Dersler
+
+<CardGroup cols={2}>
+  <Card title="Sabır Kazandırır" icon="clock">
+    OB bölgesinin test edilmesini ve Scalpking Pro sinyalini beklemek, aceleci bir girişe kıyasla çok daha iyi bir risk/ödül oranı sağladı.
+  </Card>
+  <Card title="Plan Disiplini Kritik" icon="list-check">
+    TP1 ve TP2'de kısmi kâr alarak pozisyon yönetmek, hem kârı güvenceye aldı hem de TP3'e ulaşma fırsatını açık bıraktı.
+  </Card>
+  <Card title="Trailing Stop ile Korunma" icon="shield-check">
+    Kalan pozisyon için trailing stop kullanmak, piyasa tersine dönse bile önemli bir kârın elde tutulmasını garantiledi.
+  </Card>
+  <Card title="Çoklu Onay Gücü" icon="check-double">
+    Trend + OB + Scalpking Pro sinyalinin aynı anda hizalanması, tek başına herhangi bir sinyalin sunacağından çok daha yüksek güvenilirlik sağladı.
+  </Card>
+</CardGroup>

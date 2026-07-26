@@ -1,0 +1,95 @@
+---
+title: "Scalpking Pro: Kısa Vadeli İşlemler için Sinyal Sistemi"
+sidebarTitle: "Scalpking Pro"
+description: "Scalpking Pro, scalping stratejileri için optimize edilmiş ultra hızlı al/sat sinyalleri, gürültü filtresi ve otomatik TP/SL seviyeleri sunar."
+---
+
+Scalpking Pro, kripto piyasalarının hızlı tempolu yapısına özel olarak tasarlanmış, kısa vadeli işlemcilerin ihtiyaçlarını karşılayan güçlü bir sinyal sistemidir. 1 dakikadan 15 dakikaya kadar olan zaman dilimlerinde çalışan bu indikatör, piyasa gürültüsünü filtreler, trend yönünü teyit eder ve her sinyal için otomatik olarak kâr alma ile zarar durdurma seviyeleri hesaplar. Böylece siz hızlı karar vermeye odaklanırken sistem arka planda tüm matematiksel hesaplamaları sizin adınıza gerçekleştirir.
+
+## Temel Özellikler
+
+<CardGroup cols={2}>
+  <Card title="Ultra Hızlı Sinyaller" icon="bolt" href="#sinyaller">
+    1m, 3m, 5m ve 15m zaman dilimlerinde anlık al/sat sinyalleri üretir; fırsatları kaçırmamanızı sağlar.
+  </Card>
+  <Card title="Gürültü Filtresi" icon="filter" href="#gurultu-filtresi">
+    Piyasa gürültüsünü ve sahte kırılmaları elekten geçiren adaptif filtre, yalnızca güçlü sinyalleri ekrana taşır.
+  </Card>
+  <Card title="Trend Teyidi" icon="chart-line" href="#trend-teyidi">
+    Her sinyal, üst zaman dilimiyle çapraz doğrulanır; trend yönüne aykırı sinyaller otomatik olarak bastırılır.
+  </Card>
+  <Card title="Otomatik TP/SL" icon="shield-halved" href="#tp-sl">
+    Her al/sat sinyaliyle birlikte ATR tabanlı TP1, TP2 ve SL seviyeleri grafiğe otomatik olarak işlenir.
+  </Card>
+</CardGroup>
+
+## Ayarlar Tablosu
+
+Scalpking Pro'yu ekledikten sonra ayarlar panelini açarak aşağıdaki parametreleri ihtiyacınıza göre düzenleyebilirsiniz.
+
+| Parametre | Varsayılan Değer | Açıklama |
+|---|---|---|
+| **Hassasiyet** | 3 (Orta) | 1 (düşük) ile 5 (yüksek) arasında sinyal hassasiyetini belirler. Yüksek değerler daha fazla sinyal üretir. |
+| **Zaman Dilimi** | Grafik zaman dilimi | Sinyal hesaplamasında kullanılacak zaman dilimini seçin (1m / 3m / 5m / 15m). |
+| **Sinyal Tipi** | Tümü | Yalnızca alış, yalnızca satış veya tüm sinyalleri göstermek için kullanılır. |
+| **ATR Çarpanı (SL)** | 1.5 | Stop loss mesafesini belirleyen ATR çarpanı. Artırırsanız SL daha geniş olur. |
+| **ATR Çarpanı (TP)** | 2.0 | TP1 mesafesini belirleyen ATR çarpanı. |
+| **Alarmlar** | Kapalı | Etkinleştirdiğinizde her yeni sinyal için TradingView bildirimi gönderilir. |
+
+## Kurulum ve Kullanım
+
+<Steps>
+  <Step title="İndikatörü Grafike Ekleyin">
+    TradingView platformunda istediğiniz kripto paritesini açın ve "İndikatörler" menüsünden **Scalpking Pro**'yu arayarak grafiğinize ekleyin.
+  </Step>
+  <Step title="Zaman Dilimini Seçin">
+    Scalping stratejinize uygun zaman dilimini ayarlayın. Yeni başlıyorsanız 5m veya 15m ile başlamanız önerilir.
+  </Step>
+  <Step title="Hassasiyeti Kalibre Edin">
+    İşlem yaptığınız paritenin volatilitesine göre hassasiyeti ayarlayın. Volatilitesi yüksek paritelerde (ör. DOGE, SHIB) düşük hassasiyet değerleri daha güvenilir sinyal üretir.
+  </Step>
+  <Step title="Alarmları Etkinleştirin">
+    Ekranda beklemek zorunda kalmamak için "Alarmlar" seçeneğini açın. TradingView'in bildirim sistemini kullanarak mobil ya da masaüstü uyarıları alabilirsiniz.
+  </Step>
+  <Step title="Sinyali Teyit Edin ve İşleme Girin">
+    Sinyal göründüğünde grafikte işaretlenen TP ve SL seviyelerini kontrol edin. Risk/ödül oranı en az 1:1.5 olan sinyalleri tercih edin.
+  </Step>
+</Steps>
+
+## En İyi Kullanım Pratikleri
+
+<Tip>
+  **Trend yönüyle hizalanın.** Scalpking Pro sinyallerinden en yüksek verimi almak için 1H veya 4H zaman dilimindeki ana trendi önce belirleyin. Yalnızca ana trendle aynı yönde gelen scalp sinyallerini değerlendirin; karşı trend sinyallerini atlayın. Bu basit filtre, kârlılık oranınızı önemli ölçüde artırabilir.
+</Tip>
+
+<Tip>
+  **Hacmi kontrol edin.** Düşük hacimli seanslar (ör. hafta sonu gece saatleri) sahte sinyal üretme olasılığını artırır. Hacim göstergesini yan yana kullanarak yalnızca ortalamanın üzerinde hacme sahip sinyallere giriş yapmayı alışkanlık edinin.
+</Tip>
+
+<Accordion title="Sinyal Renkleri Ne Anlama Geliyor?">
+  Scalpking Pro grafik üzerinde üç farklı renk kodu kullanır:
+
+  - 🟢 **Yeşil ok (▲):** Güçlü alış sinyali. Trend teyidi ve gürültü filtresi aşılmış; pozisyon açmak için uygun koşul oluşmuş.
+  - 🔴 **Kırmızı ok (▼):** Güçlü satış sinyali. Kısa (short) pozisyon veya mevcut long pozisyonu kapatma sinyali.
+  - 🟡 **Sarı nokta (●):** Zayıf ya da filtrelenmiş sinyal. Trend teyidi tam değil; dikkatli yaklaşın veya atlayın.
+</Accordion>
+
+<Accordion title="TP ve SL Seviyeleri Nasıl Hesaplanır?">
+  Her sinyal oluştuğunda sistem, o anki ATR (Average True Range) değerini kullanarak dinamik seviyeler hesaplar:
+
+  - **SL:** Giriş fiyatı ± (ATR × SL Çarpanı)
+  - **TP1:** Giriş fiyatı ± (ATR × TP Çarpanı)
+  - **TP2:** TP1 mesafesinin 1.5 katı kadar genişletilmiş seviye
+
+  ATR çarpanlarını ayarlar panelinden değiştirerek strateji profilinize göre özelleştirebilirsiniz.
+</Accordion>
+
+## Uyarılar
+
+<Warning>
+  **1 dakika grafiğinde deneyimsiz kullanım önerilmez.** 1m zaman dilimi son derece gürültülü bir ortam oluşturur; sahte sinyal oranı diğer zaman dilimlerine kıyasla belirgin biçimde daha yüksektir. En az 3-6 ay scalping deneyiminiz yoksa 1m sinyallerini canlı işlemde kullanmak yerine önce kâğıt üzerinde (paper trading) test edin. Scalpking Pro güçlü bir araçtır; ancak her araç gibi doğru ellerde ve yeterli deneyimle anlam kazanır.
+</Warning>
+
+<Warning>
+  **Hiçbir sinyal sistemi %100 doğruluk garantisi vermez.** Scalpking Pro bir yatırım tavsiyesi sunmaz; sinyaller yalnızca teknik analiz verilerine dayanan olasılıksal çıktılardır. Her işlemde risk yönetimi kurallarını uygulamayı ihmal etmeyin.
+</Warning>

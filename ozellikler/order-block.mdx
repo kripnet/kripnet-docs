@@ -1,0 +1,84 @@
+---
+title: "Order Block: Kurumsal Alım/Satım Bölgelerini Tespit Edin"
+sidebarTitle: "Order Block"
+description: "Smart Money Concept'in temel taşı Order Block'ları otomatik tespit edin, kurumsal işlem bölgelerinde güvenle al-sat yapın."
+---
+
+Order Block (OB), Smart Money Concept (SMC) analizinin en güçlü araçlarından biridir: büyük kurumların — bankalar, hedge fonlar ve piyasa yapıcılar — masaya büyük emirler koyduğu fiyat bölgelerini temsil eder. Bu bölgeler rastgele oluşmaz; kurumsal oyuncular pozisyon açtıktan sonra fiyatı belirli bir yöne iter ve geride bir "iz" bırakır. KripNet, bu izleri grafiğinizde otomatik olarak tespit eder, renkli dikdörtgenlerle işaretler ve sizi kurumların tekrar devreye gireceği fiyat noktalarında hazır bekletir.
+
+## Order Block Türleri
+
+SMC terminolojisinde iki temel Order Block türü bulunur. Her ikisi de kurumsal aktiviteyi yansıtır; ancak yön olarak birbirinin zıttıdır.
+
+<CardGroup cols={2}>
+  <Card title="Bullish Order Block (BOB)" icon="arrow-trend-up">
+    Güçlü bir yukarı hareketin hemen öncesindeki **son bearish (kırmızı) mumdur**. Kurumlar bu bölgede toplu alım emri bırakmıştır. Fiyat bu bölgeye geri döndüğünde yeni alım fırsatı doğar.
+  </Card>
+  <Card title="Bearish Order Block (BEOB)" icon="arrow-trend-down">
+    Güçlü bir aşağı hareketin hemen öncesindeki **son bullish (yeşil) mumdur**. Kurumlar bu bölgede toplu satış emri bırakmıştır. Fiyat bu bölgeye geri döndüğünde satış fırsatı doğar.
+  </Card>
+</CardGroup>
+
+## Grafik Üzerinde Gösterim
+
+KripNet, tespit edilen her Order Block'u grafiğinize otomatik olarak **renkli dikdörtgen** şeklinde çizer. Bullish OB'lar varsayılan olarak mavi/yeşil tonlarında, Bearish OB'lar ise kırmızı/turuncu tonlarında gösterilir. Dikdörtgenin üst ve alt kenarları, ilgili mumun gövdesini (açılış–kapanış) ya da gölgesini (yüksek–düşük) temsil eder; bunu ayarlar panelinden değiştirebilirsiniz.
+
+Her OB etiketi şu bilgileri içerir:
+
+- **OB türü** (BOB / BEOB)
+- **Oluştuğu zaman dilimi**
+- **Aktif mi, Mitigated mi?** durumu
+
+## Mitigation (Güç Kaybı) Kavramı
+
+Bir Order Block, fiyat o bölgeye geri döndüğünde ve tepki verdiğinde "mitigate" (etkisizleşmiş) kabul edilir. Başka bir deyişle, kurum o bölgedeki emrini doldurmuştur. KripNet, mitigate edilmiş OB'ları farklı bir renk ya da opaklıkla işaretleyerek grafiğinizin okunaklı kalmasını sağlar.
+
+<Note>
+Mitigate edilmiş bir Order Block'u tamamen görmezden gelmek gerekmez; ancak birden fazla mitigasyon geçiren OB'lar güvenilirliğini büyük ölçüde yitirir. İlk test genellikle en güçlü tepkiyi üretir.
+</Note>
+
+## Order Block ile İşlem Stratejisi
+
+Order Block tabanlı strateji oluşturmak için aşağıdaki adımları izleyin:
+
+<Steps>
+  <Step title="Üst Zaman Dilimini Analiz Edin">
+    Önce 4 saatlik veya günlük grafiklerde genel piyasa yönünü (trend) belirleyin. Yükseliş trendinde yalnızca Bullish OB'lara odaklanın; düşüş trendinde yalnızca Bearish OB'lara.
+  </Step>
+  <Step title="OB Bölgesini Bekleyin">
+    Fiyat belirlediğiniz Order Block bölgesine yaklaşana kadar bekleyin. Acele etmeyin; kurumlar sizin için bölgeyi test edecektir.
+  </Step>
+  <Step title="Onay Mumunu Gözlemleyin">
+    OB bölgesine dokunuşun ardından oluşan mum yapısına bakın. Güçlü bir ters yönlü mum (engulfing, pin bar) giriş için onay sinyali verir.
+  </Step>
+  <Step title="Pozisyon Açın">
+    Onay mumunun kapanışında pozisyon açın. Stop-loss'u OB dikdörtgeninin diğer tarafının biraz ötesine koyun (Bullish OB için alt kenarın altı, Bearish OB için üst kenarın üstü).
+  </Step>
+  <Step title="Hedef Belirleyin">
+    Take-profit için bir sonraki önemli OB, FVG veya destek/direnç bölgesini hedef alın. Risk/ödül oranınızın en az 1:2 olmasına dikkat edin.
+  </Step>
+</Steps>
+
+## Ayarlar
+
+KripNet Order Block modülünü kendi analiz tarzınıza göre özelleştirmek için gösterge ayarlar panelini açın.
+
+<Accordion title="Lookback Period (Geriye Dönük Periyot)">
+Göstergenin kaç mum geriye giderek Order Block arayacağını belirler. Düşük değerler (örn. 10–20) yalnızca yakın geçmişteki OB'ları gösterirken, yüksek değerler (örn. 50–100) daha eski ve büyük olasılıkla daha güçlü kurumsal bölgeleri de dahil eder. Başlangıç için **50** değeri önerilir.
+</Accordion>
+
+<Accordion title="Show Mitigated OBs (Etkisizleşmiş OB'ları Göster)">
+Bu seçenek **Evet** olduğunda, fiyatın zaten test ettiği ve tepki aldığı OB'lar da grafikte görünür; koyu/soluk renkte gösterilirler. Geçmiş analizi için faydalıdır. İşlem sırasında grafiği sade tutmak istiyorsanız **Hayır** seçeneğini tercih edin.
+</Accordion>
+
+<Accordion title="Renk Ayarları">
+Bullish OB ve Bearish OB için arka plan rengi, kenarlık rengi ve opaklık değerlerini ayrı ayrı özelleştirebilirsiniz. Karanlık tema kullanıyorsanız daha yüksek opaklık, açık tema için daha düşük opaklık okunabilirliği artırır.
+</Accordion>
+
+<Accordion title="OB Kaynağı: Gövde mi, Gölge mi?">
+Order Block dikdörtgeninin üst ve alt sınırlarını mumun **gövdesiyle** (açılış–kapanış) mi yoksa **gölgesiyle** (yüksek–düşük) mi çizeceğinizi seçin. Gövde tabanlı OB'lar daha dar ve hassas girişler sunar; gölge tabanlı OB'lar daha geniş güvenlik tamponu sağlar.
+</Accordion>
+
+<Tip>
+Order Block analizini **Fair Value Gap (FVG)** ile birleştirdiğinizde güçlü bir confluent (çakışma) bölgesi oluşur. Bir OB bölgesi içinde aynı zamanda doldurulmamış bir FVG mevcutsa, kurumsal ilginin yoğunlaştığı bu nokta olağanüstü yüksek olasılıklı bir giriş fırsatı sunar. FVG detayları için [Fair Value Gap sayfasına](/ozellikler/fair-value-gap) göz atın.
+</Tip>

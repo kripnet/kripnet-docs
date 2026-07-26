@@ -1,0 +1,127 @@
+---
+title: "Market Structure: BOS ve CHoCH Analizi ile Trend Takibi"
+sidebarTitle: "Market Structure"
+description: "KripNet'in otomatik piyasa yapısı analizi ile BOS ve CHoCH sinyallerini grafikte tespit edin, trend dönüşlerini erkenden yakalayın."
+---
+
+Fiyat hiçbir zaman tek yönlü bir çizgi izlemez; yükselir, geri çekilir, tekrar yükselir ve bu döngünün her adımı gerçekte bir hikâyeyi anlatır. Market Structure (Piyasa Yapısı) analizi, bu hikâyeyi okumak için kullanılan en temel çerçevelerden biridir. Fiyatın oluşturduğu zirve ve dip noktalarının sırası, trendin hangi yönde olduğunu ve devam edip etmediğini size açıkça gösterir. KripNet bu analizi otomatikleştirerek grafik üzerinde anlık olarak zirve/dip noktalarını, yapı kırılmalarını ve karakter değişimlerini işaretler; böylece siz saat saydırmak yerine kararlarınıza odaklanırsınız.
+
+## Piyasa Yapısının Temelleri
+
+Her trendin DNA'sını oluşturan dört temel kavram, fiyatın nerede olduğunu ve nereye gittiğini anlamanın anahtarıdır.
+
+<CardGroup cols={2}>
+  <Card title="HH — Higher High (Daha Yüksek Zirve)" icon="arrow-trend-up">
+    Fiyat bir önceki zirvenin üzerine çıkıyorsa **Higher High** oluşur. Bu durum alıcıların kontrolde olduğunu ve yükselen bir trendin devam ettiğini gösterir.
+  </Card>
+  <Card title="HL — Higher Low (Daha Yüksek Dip)" icon="arrow-up-right">
+    Her geri çekilmede dip, bir önceki dipten daha yüksekte oluşuyorsa **Higher Low** meydana gelir. Bu, alıcıların her düşüşü daha erken almaya başladığını ve güven tazelendiğini işaret eder.
+  </Card>
+  <Card title="LH — Lower High (Daha Düşük Zirve)" icon="arrow-down-right">
+    Her yükselişte zirve, bir önceki zirvenin altında kalıyorsa **Lower High** oluşur. Satıcılar her yükselişi daha erken satmaktadır; yükselen trend zayıflıyor olabilir.
+  </Card>
+  <Card title="LL — Lower Low (Daha Düşük Dip)" icon="arrow-trend-down">
+    Fiyat bir önceki dibin altına iniyorsa **Lower Low** oluşur. Satıcılar kontroldedir ve düşen trend devam etmektedir.
+  </Card>
+</CardGroup>
+
+### Trend Yapısı Özeti
+
+| Trend Türü | Zirve Yapısı | Dip Yapısı |
+|---|---|---|
+| **Yükselen Trend (Bullish)** | HH (Daha Yüksek Zirveler) | HL (Daha Yüksek Dipler) |
+| **Düşen Trend (Bearish)** | LH (Daha Düşük Zirveler) | LL (Daha Düşük Dipler) |
+| **Yatay (Range)** | Eşit Zirveler | Eşit Dipler |
+
+## BOS — Break of Structure (Yapı Kırılması)
+
+BOS, mevcut trendin devam ettiğini gösteren bir yapı kırılmasıdır. Fiyat, trendin yönünde önemli bir seviyeyi geçtiğinde KripNet grafik üzerinde BOS etiketi ile işaretler.
+
+- **Yükselen trendde BOS:** Fiyat bir önceki zirveyi (HH) yukarı kırdığında → Trend devam ediyor
+- **Düşen trendde BOS:** Fiyat bir önceki dibi (LL) aşağı kırdığında → Trend devam ediyor
+
+BOS sinyali, mevcut trendle aynı yönde pozisyon açmak için güçlü bir teyit sunar. Henüz pozisyon içindeyseniz, BOS stop loss'unuzu güncellemeniz için bir sinyal olabilir.
+
+## CHoCH — Change of Character (Karakter Değişimi)
+
+CHoCH, trendin tersine dönme sürecine girebileceğini gösteren en kritik sinyaldir. Fiyat, mevcut trendin zıt yönünde önemli bir seviyeyi kırdığında CHoCH oluşur.
+
+- **Yükselen trendden dönüş:** Fiyat en son HL seviyesini aşağı kırdığında → CHoCH oluşur
+- **Düşen trendden dönüş:** Fiyat en son LH seviyesini yukarı kırdığında → CHoCH oluşur
+
+<Note>
+  BOS, trend devamını; CHoCH ise potansiyel trend dönüşünü işaret eder. İkisini birbirinden ayırt etmek, işlemlerinizde trendle mi yoksa dönüşle mi hareket ettiğinizi belirlemenize yardımcı olur.
+</Note>
+
+## Yükselen ve Düşen Yapı Örnekleri
+
+<Tabs>
+  <Tab title="Yükselen Yapı (Bullish)">
+    ### Düşüş Trendinden Yükseliş Trendine Geçiş
+
+    Aşağıdaki senaryo, bir varlığın düşüş trendinden yükseliş trendine nasıl geçtiğini ve KripNet'in bu geçişi nasıl işaretlediğini göstermektedir.
+
+    **Adım adım yapı oluşumu:**
+
+    ```
+    1. LL: $40.000  →  Düşen trend içinde yeni dip
+    2. LH: $43.000  →  Düşen trend içinde düşük zirve
+    3. CHoCH ✦     →  Fiyat $43.000'ı yukarı kırıyor (KripNet işaretler)
+    4. HL: $42.000  →  İlk daha yüksek dip oluşuyor
+    5. HH: $46.000  →  İlk daha yüksek zirve oluşuyor
+    6. BOS ✦       →  Fiyat $46.000'ı yukarı kırıyor (KripNet işaretler)
+    7. HL: $44.500  →  Yükselen trend teyitlendi
+    ```
+
+    **KripNet grafikte ne gösterir:**
+    - `CHoCH` etiketi: sarı renkle $43.000 seviyesinde
+    - `BOS` etiketi: yeşil renkle $46.000 seviyesinde
+    - HH ve HL noktaları: yeşil etiketlerle işaretlenmiş
+
+    **Pozisyon stratejisi:** CHoCH oluştuktan ve HL teyit edildikten sonra, BOS seviyesinin biraz üzerinde uzun pozisyon açmak yükselen trendin erken döneminde sizi içeri alır.
+  </Tab>
+  <Tab title="Düşen Yapı (Bearish)">
+    ### Yükseliş Trendinden Düşüş Trendine Geçiş
+
+    Aşağıdaki senaryo, yükselen bir trendin nasıl tersine döndüğünü ve KripNet'in bu dönüşü nasıl tespit ettiğini göstermektedir.
+
+    **Adım adım yapı oluşumu:**
+
+    ```
+    1. HH: $60.000  →  Yükselen trend içinde zirve
+    2. HL: $57.000  →  Yükselen trend içinde dip
+    3. CHoCH ✦     →  Fiyat $57.000'ı aşağı kırıyor (KripNet işaretler)
+    4. LH: $58.500  →  İlk daha düşük zirve oluşuyor
+    5. LL: $54.000  →  İlk daha düşük dip oluşuyor
+    6. BOS ✦       →  Fiyat $54.000'ı aşağı kırıyor (KripNet işaretler)
+    7. LH: $55.500  →  Düşen trend teyitlendi
+    ```
+
+    **KripNet grafikte ne gösterir:**
+    - `CHoCH` etiketi: turuncu renkle $57.000 seviyesinde
+    - `BOS` etiketi: kırmızı renkle $54.000 seviyesinde
+    - LH ve LL noktaları: kırmızı etiketlerle işaretlenmiş
+
+    **Pozisyon stratejisi:** CHoCH oluştuktan ve LH teyit edildikten sonra, BOS seviyesinin biraz altında short pozisyon açmak düşen trendin erken döneminde sizi içeri alır.
+  </Tab>
+</Tabs>
+
+## KripNet Market Structure Ayarları
+
+<Accordion title="Zirve/Dip Hassasiyeti">
+  **Swing Length** parametresi, bir noktanın zirve veya dip olarak kabul edilebilmesi için kaç mumun solunda ve sağında o noktanın en yüksek/düşük değer olması gerektiğini belirler. Varsayılan değer 5'tir. Düşük değerler daha fazla nokta işaretlerken, yüksek değerler yalnızca belirgin yapısal noktaları gösterir.
+</Accordion>
+
+<Accordion title="BOS ve CHoCH Gösterim Seçenekleri">
+  Gösterge ayarlarından BOS ve CHoCH etiketlerini ayrı ayrı açıp kapatabilirsiniz. Ayrıca kırılma seviyelerinin grafik üzerinde yatay çizgi olarak gösterilip gösterilmeyeceğini de kontrol edebilirsiniz.
+</Accordion>
+
+<Accordion title="Renk ve Etiket Özelleştirme">
+  Yükselen yapı için yeşil, düşen yapı için kırmızı varsayılan renklerdir. Bu renkleri kişisel tercihlerinize veya diğer göstergelerinizle çakışmayacak şekilde gösterge ayarlarından özelleştirebilirsiniz.
+</Accordion>
+
+---
+
+<Tip>
+  Market Structure analizi, kısa zaman dilimlerinde çok fazla gürültü üretebilir. En güvenilir BOS ve CHoCH sinyalleri için **4 saatlik veya günlük grafikleri** kullanın. Üst zaman diliminde tespit ettiğiniz yapıyı, alt zaman dilimlerinde giriş zamanlaması için referans olarak kullanırsanız çok daha yüksek başarı oranına sahip işlemler kurarsınız.
+</Tip>

@@ -1,0 +1,189 @@
+---
+title: "Day Trading Stratejisi: KripNet ile Günlük İşlemler"
+sidebarTitle: "Day Trading"
+description: "KripNet ile gün içi işlem: sabah rutini, top-down analiz, OB/FVG giriş bölgeleri, pozisyon yönetimi ve günlük kayıp limitleri."
+---
+
+Day trading, pozisyonlarınızı gün içinde açıp kapattığınız, geceye taşımadığınız bir işlem tarzıdır. Scalping'den daha uzun süreli pozisyonlar içerir; swing ticaretten ise çok daha kısa vadeli olmayı hedefler. KripNet, gün içi işlemcilere özellikle güçlü bir çerçeve sunar: Trend Engine genel yönü belirler, Smart Money kurumsal seviyeleri işaretler, Scalpking Pro ise hassas giriş zamanlamasını sağlar. Bu üç katmanı bir araya getiren top-down analiz yaklaşımı, işlem kalitenizi önemli ölçüde artırır.
+
+---
+
+## En İyi Zaman Dilimleri
+
+Day trading'de zaman dilimi seçimi iki aşamalıdır: **analiz** ve **giriş** zaman dilimleri birbirinden ayrılır.
+
+<CardGroup cols={3}>
+  <Card title="4 Saatlik (4H)" icon="chart-area">
+    **Ana trend analizi.** Hâkim trendin yönünü ve büyük destek/direnç bölgelerini buradan belirleyin. Günlük strateji kararınızı bu grafik şekillendirir.
+  </Card>
+  <Card title="1 Saatlik (1H)" icon="chart-line">
+    **Piyasa yapısı ve ince ayar.** 4H trendiyle uyumlu daha küçük yapılar, Order Block'lar ve FVG'ler burada netleşir. Potansiyel giriş bölgenizi 1H'da daraltın.
+  </Card>
+  <Card title="15 Dakika (15m)" icon="crosshairs">
+    **Hassas giriş zamanlaması.** Scalpking Pro sinyalini bu zaman diliminde izleyin. 4H ve 1H'ın gösterdiği bölgede 15m sinyal oluştuğunda işleme girin.
+  </Card>
+</CardGroup>
+
+---
+
+## Top-Down Analiz Yaklaşımı
+
+Top-down analiz, büyük resimden küçük resme doğru ilerleyerek hem yönü hem de giriş bölgesini hassas biçimde belirlemenizi sağlar. Bu yaklaşım olmadan alınan kararlar bağlamdan kopuk ve tutarsız olur.
+
+```
+4H Trend  →  1H Yapı  →  15m Giriş
+(Yön)        (Bölge)    (Zamanlama)
+```
+
+Her seviye bir sonrakini filtreler. 4H trendine aykırı bir 1H sinyali geçersizdir; 1H bölgesiyle örtüşmeyen bir 15m sinyali zayıftır.
+
+---
+
+## Sabah Rutini: Güne Hazırlık
+
+İyi bir day trader, bilgisayarı açmadan önce piyasayı nasıl okuyacağını bilir. Sistematik bir sabah rutini, anlık kararların önüne geçer ve günün planını belirler.
+
+<Steps>
+  <Step title="Günlük Grafiği İnceleyin (5 Dakika)">
+    Her şeyden önce **günlük (1D) grafiği** açın. Fiyat nerede? Büyük bir destek veya direnç bölgesine yakın mı? Önceki günün kapanışı ne söylüyor?
+
+    Günlük grafikte fiyatın konumunu not edin:
+    - Büyük bir yükseliş trendi içinde mi?
+    - Kritik bir destek veya direnç bölgesine mi yaklaşıyor?
+    - Trend Engine günlük grafikte ne renk?
+
+    Bu bağlam, tüm gün boyunca referans noktanız olacak.
+  </Step>
+  <Step title="4H Trendini Belirleyin">
+    Günlük grafikten sonra 4H grafiğe geçin. Trend Engine'in rengi ne?
+
+    - **Yeşil:** Gün boyunca yalnızca alım (long) kurulumlarını değerlendirin.
+    - **Kırmızı:** Yalnızca satım (short) kurulumlarını değerlendirin.
+    - **Nötr:** Sinyallere çok güvenilir olmayan bir gün; işlem yapmayı azaltın veya atlayın.
+
+    Aynı zamanda Smart Money göstergesinin işaretlediği OB ve FVG bölgelerini not edin. Bu bölgeler, potansiyel giriş bölgeleriniz olacak.
+  </Step>
+  <Step title="1H Yapısını Haritalandırın">
+    1H grafiğe geçin. Piyasa yapısı 4H trendini destekliyor mu? Higher High / Higher Low yapısı (yükseliş trendi) veya Lower High / Lower Low yapısı (düşüş trendi) devam ediyor mu?
+
+    1H'da:
+    - Fiyatın geri çekileceği veya dönüş yapabileceği OB bölgelerini işaretleyin.
+    - FVG bölgelerini not edin.
+    - Günlük kılavuz için önemli seviyeleri çizin.
+  </Step>
+  <Step title="Kilit Seviyeleri Belirleyin ve Alertler Kurun">
+    Potansiyel giriş bölgelerinize TradingView'da **fiyat alarmı (alert)** kurun. Bu şekilde grafiği sürekli izlemek zorunda kalmazsınız; fiyat bölgeye yaklaştığında bildirim alırsınız.
+
+    Alarm kurarken şunları not edin:
+    - Giriş bölgesi (OB veya FVG alt/üst sınırı)
+    - Bu bölgede beklentiniz (alım/satım)
+    - Planlanan stop loss seviyesi
+    - R:R oranı hesabı
+  </Step>
+  <Step title="Haber Takvimini Kontrol Edin">
+    O gün makroekonomik veya kripto özelinde büyük haberler var mı? Fed toplantısı, CPI açıklaması, önemli bir blockchain güncellemesi? Yüksek etkili haber açıklamalarında piyasalar ani ve tahmin edilemez hareket eder. Haber öncesinde pozisyona girmeyin; haber sonrasında tozu dumanı oturana kadar bekleyin.
+  </Step>
+</Steps>
+
+---
+
+## Giriş Kriterleri
+
+Aşağıdaki kriterlerin **tamamı** sağlandığında işem açın:
+
+| Kriter | Kontrol |
+|---|---|
+| 4H Trend Engine ile uyumlu | ✅ |
+| Fiyat OB veya FVG bölgesinde | ✅ |
+| 1H yapısı 4H trendi destekliyor | ✅ |
+| 15m Scalpking Pro sinyali onaylandı | ✅ |
+| Hacim ortalamanın üstünde | ✅ |
+| Hemen önünde büyük engel yok | ✅ |
+| R:R oranı ≥ 1:2 | ✅ |
+
+Altı veya daha az kriter sağlandığında işlemi atlayın. Mükemmel kurulum için sabredin; o kurulum günde bir ila üç kez gelir.
+
+---
+
+## Pozisyon Yönetimi
+
+Day trading'de pozisyon yönetimi, giriş kararı kadar önemlidir. Tek bir büyük hedefe koşmak yerine kademeli çıkış, hem riski azaltır hem de kârı optimize eder.
+
+<Tabs>
+  <Tab title="TP1 — İlk Kâr Alımı (%40)">
+    **İlk hedef karşılandığında** pozisyonun **%40'ını** kapatın.
+
+    Bu adımın amacı:
+    - Bir miktar kârı kesinleştirmek.
+    - Stop loss'u maliyet fiyatına çekerek "bedava işlem" yaratmak.
+    - Psikolojik baskıyı azaltmak.
+
+    TP1 genellikle bir sonraki direnç seviyesi veya ATR tabanlı ilk hedef olarak belirlenir. R:R oranı en az 1:1.5 olmalıdır.
+  </Tab>
+  <Tab title="TP2 — Ana Kâr Alımı (%40)">
+    **İkinci hedef karşılandığında** pozisyonun **%40'ını** daha kapatın.
+
+    Bu aşamada:
+    - Stop loss, TP1 seviyesine yükseltilir (kâr garanti altına alınmıştır).
+    - Piyasa beklediğiniz gibi hareket ediyor; güven artıyor.
+    - Kalan pozisyon artık tamamen korumalı bir "kazanma" pozisyonudur.
+
+    TP2, genellikle bir sonraki önemli direnç/destek bölgesi veya R:R 1:3 seviyesi olarak hedeflenir.
+  </Tab>
+  <Tab title="TP3 — Uzun Vadeli Kâr (%20)">
+    **Kalan %20'lik pozisyonu** trailing stop ile yönetin.
+
+    Bu "runner" (koşucu) pozisyon şunları sağlar:
+    - Güçlü trendlerde ekstra kâr potansiyeli.
+    - Piyasa beklenmedik biçimde uzarsa katılım.
+
+    Trailing stop'u en son önemli düşük (lower swing low) veya ATR tabanlı mesafe ile ayarlayın. Fiyat tersine dönerse korunan kâr ile çıkış yapılır.
+  </Tab>
+</Tabs>
+
+---
+
+## Günlük Kayıp Limiti
+
+İki önemli kural, hesabınızı büyük günlük kayıplardan korur:
+
+<Warning>
+**Kural 1:** Arka arkaya **2 başarısız işlem** yaparsanız o gün için işlemi durdurun.
+
+**Kural 2:** Toplam sermayenizin **%3'ünü** tek bir günde kaybederseniz o gün için işlemi durdurun.
+
+Bu kurallar keyfi değildir. İki üst üste kayıp, piyasanın o gün o stratejiye uygun olmadığını veya sizin o gün optimum performansta olmadığınızı gösterir. "Geri almak" amacıyla devam etmek neredeyse her zaman daha büyük kayıpla sonuçlanır. Durdurun, dinlenin, yarın yeniden başlayın.
+</Warning>
+
+---
+
+## Günlük Değerlendirme Rutini
+
+<Tip>
+Her işlem gününün sonunda **10–15 dakika** harcayarak aşağıdaki soruları yanıtlayan kısa bir günlük (journal) tutun. Bu alışkanlık, zaman içinde kendinizin en iyi öğretmeni olmanızı sağlar:
+
+- Hangi işlemler plana uygun gitti? Neden?
+- Hangi işlemler plandan saptı? Neden?
+- Herhangi bir kurulumu atladım mı? Doğru muydu?
+- Duygusal bir karar verdim mi?
+- Yarın farklı yapacağım bir şey var mı?
+
+Hataları tekrarlamamanın en etkili yolu, onları yazıya dökmektir. İşlem günlüğü, performans geliştirmenin en güçlü araçlarından biridir.
+</Tip>
+
+---
+
+## Hızlı Başvuru: Day Trading Kuralları
+
+| Parametre | Değer |
+|---|---|
+| **Analiz zaman dilimi** | 4H + 1H |
+| **Giriş zaman dilimi** | 15m |
+| **İşlem başına risk** | %1 – %2 |
+| **Min. R:R oranı** | 1:2 |
+| **TP1 pozisyon çıkışı** | %40 |
+| **TP2 pozisyon çıkışı** | %40 |
+| **Runner (TP3)** | %20 (trailing stop) |
+| **Arka arkaya kayıp limiti** | 2 işlem |
+| **Günlük zarar limiti** | %3 |
+| **Geceye pozisyon** | Asla |

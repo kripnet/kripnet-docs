@@ -1,0 +1,121 @@
+---
+title: "KripNet Alarm Sistemi ile Anlık Sinyal Bildirimleri Alın"
+sidebarTitle: "Alarm Sistemi"
+description: "TradingView altyapısını kullanarak alım/satım sinyallerini, OB/FVG dokunuşlarını ve yapısal kırılmaları anında bildirin."
+---
+
+KripNet alarmları TradingView'in güçlü bildirim altyapısı üzerine inşa edilmiştir; bu sayede fiyat kritik bir noktaya geldiğinde siz grafik başında olmak zorunda kalmazsınız. Bir Buy sinyali oluştuğunda, fiyat bir Order Block bölgesine dokunduğunda ya da yapısal bir kırılma (BOS/CHoCH) gerçekleştiğinde tarayıcınıza, e-postanıza, telefonunuza ve hatta ticaret botunuza anında bildirim ulaşır. Alarm sistemini bir kez kurduğunuzda KripNet sizin adınıza piyasayı izlemeye devam eder.
+
+## Alarm Türleri
+
+KripNet, farklı strateji ihtiyaçlarına yanıt verecek şekilde geniş bir alarm yelpazesi sunar:
+
+<CardGroup cols={2}>
+  <Card title="Alım / Satım Sinyali" icon="bell">
+    Göstergenin ürettiği ana alım (Buy) ve satım (Sell) sinyallerinde tetiklenir. En temel ve sık kullanılan alarm türüdür.
+  </Card>
+  <Card title="Stop-Loss Tetiklendi" icon="shield-x">
+    Fiyat belirlenen stop-loss seviyesine ulaştığında uyarı verir. Pozisyon kaybını hızla fark edip gerekli aksiyonu almanızı sağlar.
+  </Card>
+  <Card title="Take-Profit Ulaşıldı" icon="circle-check">
+    Fiyat hedef take-profit seviyesine eriştiğinde bildirim gönderir. Kâr alma fırsatını kaçırmamak için idealdir.
+  </Card>
+  <Card title="Order Block Dokunuşu" icon="rectangle-history">
+    Fiyat aktif bir OB bölgesine girdiğinde tetiklenir. Manuel grafik takibine gerek kalmadan OB tabanlı stratejileri yürütmenizi sağlar.
+  </Card>
+  <Card title="Fair Value Gap Dokunuşu" icon="gap">
+    Fiyat doldurulmamış bir FVG bölgesine girdiğinde uyarı verir. Confluent FVG+OB bölgelerinde bu alarmı mutlaka kullanın.
+  </Card>
+  <Card title="BOS / CHoCH" icon="arrow-left-right">
+    Yapı kırılması (Break of Structure) veya karakter değişikliği (Change of Character) gerçekleştiğinde bildirim gönderir. Trend dönüşlerini erken yakalamak için kritik öneme sahiptir.
+  </Card>
+</CardGroup>
+
+## TradingView Üzerinde Alarm Kurma
+
+<Steps>
+  <Step title="KripNet Göstergesini Grafike Ekleyin">
+    TradingView'de işlem yapmak istediğiniz paritede KripNet göstergesinin yüklü ve grafikte aktif olduğundan emin olun. Gösterge yoksa "Göstergeler" menüsünden aratıp ekleyin.
+  </Step>
+  <Step title="Alarm Yöneticisini Açın">
+    Grafiğin sağ üst köşesindeki **saat simgesine** (⏰) tıklayın ya da klavyede `Alt + A` kısayolunu kullanarak Alarm Yöneticisi panelini açın.
+  </Step>
+  <Step title="Yeni Alarm Oluşturun">
+    **"+ Alarm Ekle"** düğmesine tıklayın. Açılan pencerede **Koşul** kısmından KripNet göstergesini seçin.
+  </Step>
+  <Step title="Alarm Türünü Seçin">
+    KripNet'in sunduğu alarm türleri arasından ihtiyacınıza uyanı seçin: "Buy Signal", "Sell Signal", "OB Touch", "FVG Touch", "BOS" veya "CHoCH".
+  </Step>
+  <Step title="Bildirim Kanallarını Yapılandırın">
+    "Bildirimler" sekmesinde hangi kanallardan uyarı almak istediğinizi işaretleyin: Tarayıcı bildirimi, e-posta, mobil push veya webhook. İstediğiniz kadar kanal seçebilirsiniz.
+  </Step>
+  <Step title="Alarm Mesajını Özelleştirin">
+    "Mesaj" kutusuna alarm tetiklendiğinde gönderilecek metni yazın. Webhook kullanıyorsanız JSON formatında bir mesaj girin. Ayrıntılar için [Webhook sayfasına](/ozellikler/webhook) bakın.
+  </Step>
+  <Step title="Alarmı Kaydedin">
+    **"Oluştur"** düğmesine tıklayarak alarmı etkinleştirin. Alarm Yöneticisi panelinde alarmınızın aktif olarak listelendiğini göreceksiniz.
+  </Step>
+</Steps>
+
+## Bildirim Kanalları
+
+<Tabs>
+  <Tab title="Tarayıcı Bildirimi">
+    TradingView sekmesi arka planda açıkken bile masaüstü bildirimi alırsınız. Bunun çalışması için tarayıcınızda TradingView'e bildirim izni vermeniz gerekir. Sürekli grafik başında olmadan anlık uyarı almak için en hızlı yöntemdir.
+  </Tab>
+  <Tab title="E-posta">
+    Alarm tetiklendiğinde TradingView hesabınıza kayıtlı e-posta adresine bildirim gönderilir. Acil olmayan alarmlar için uygundur; ancak e-posta gecikmelerini göz önünde bulundurun.
+  </Tab>
+  <Tab title="Mobil Push (TradingView Uygulaması)">
+    Telefonunuza TradingView uygulamasını indirip hesabınıza giriş yapın. Alarm tetiklendiğinde anlık push bildirimi alırsınız. Mobil işlemciler için en pratik çözümdür; TradingView uygulamasının bildirim iznine sahip olduğundan emin olun.
+  </Tab>
+  <Tab title="Webhook">
+    Alarm tetiklendiğinde belirlediğiniz bir URL'ye HTTP POST isteği gönderilir. Bu sayede ticaret botlarınızı, Telegram/Discord kanallarınızı veya özel sunucularınızı otomatik olarak tetikleyebilirsiniz. Ayrıntılı kurulum için [Webhook sayfasına](/ozellikler/webhook) bakın.
+  </Tab>
+</Tabs>
+
+## Alarm Mesajı Özelleştirme
+
+TradingView, alarm mesajlarında dinamik değişkenler kullanmanıza olanak tanır. Özellikle webhook entegrasyonlarında JSON formatında mesaj oluşturmak yaygın bir pratiktir:
+
+```json
+{
+  "action": "{{strategy.order.action}}",
+  "symbol": "{{ticker}}",
+  "price": "{{close}}",
+  "time": "{{time}}",
+  "indicator": "kripnet"
+}
+```
+
+Sık kullanılan TradingView dinamik değişkenleri:
+
+| Değişken | Açıklama |
+|---|---|
+| `{{ticker}}` | İşlem paritesi (örn. BTCUSDT) |
+| `{{close}}` | Alarmın tetiklendiği andaki kapanış fiyatı |
+| `{{time}}` | Tetiklenme zamanı (Unix zaman damgası) |
+| `{{exchange}}` | Borsa adı (örn. BINANCE) |
+| `{{interval}}` | Zaman dilimi (örn. 60 = 1 saat) |
+
+<Warning>
+TradingView'in **ücretsiz planında** aynı anda yalnızca **1 aktif alarm** oluşturabilirsiniz. Pro planı 20, Pro+ planı 100 ve Premium plan 400 eş zamanlı alarma izin verir. Birden fazla parite veya sinyal türü için alarm kurmayı planlıyorsanız uygun bir TradingView planına yükseltmeniz gerekebilir. Plan karşılaştırması için [TradingView fiyatlandırma sayfasını](https://www.tradingview.com/pricing/) inceleyebilirsiniz.
+</Warning>
+
+## Alarm Yönetimi İçin En İyi Pratikler
+
+<Accordion title="Alarm Sayısını Yönetilebilir Tutun">
+Çok fazla alarm kurmak bildirim yorgunluğuna yol açar ve gerçekten önemli sinyalleri kaçırmanıza neden olabilir. Yalnızca işlem stratejinizle doğrudan ilgili alarm türlerini etkinleştirin; geri kalanları gerektiğinde ekleyin.
+</Accordion>
+
+<Accordion title="Alarmları Düzenli Gözden Geçirin">
+Piyasa koşulları değiştikçe bazı alarm seviyeleri anlamını yitirebilir. Haftada en az bir kez aktif alarmlarınızı gözden geçirin; güncelliğini yitirenleri kapatın ve yenilerini ekleyin.
+</Accordion>
+
+<Accordion title="Birden Fazla Kanal Kullanın">
+Tek bir bildirim kanalına güvenmek yerine hem mobil push hem de tarayıcı bildirimi gibi iki farklı kanal açın. Bu sayede bir kanalın gecikmesi veya devre dışı kalması durumunda yedek bildirim mekanizmanız hazır olur.
+</Accordion>
+
+<Accordion title="Webhook Alarmlarını Test Edin">
+Canlı işlemlere geçmeden önce webhook alarmlarınızı [webhook.site](https://webhook.site) gibi bir araçla test edin. Mesajın doğru formatta iletildiğinden ve botunuzun veriyi düzgün işlediğinden emin olun.
+</Accordion>
